@@ -39,9 +39,13 @@ On top of static levels, commands can be bound to **permissions**:
 
 Resolution order for a command:
 
-1. If [`rbac_command_permissions`](realmd/rbac_command_permissions.md) contains the command → check the bound permission against
-   the account's granted permissions.
-2. Otherwise fall back to the classic `SEC_*` level comparison from the command table.
+1. The account's security level is compared with the command's `SEC_*` level.
+2. If the level is **high enough**, the command is allowed unless a permission bound to it in
+   [`rbac_command_permissions`](realmd/rbac_command_permissions.md) is revoked for the account (`granted = 0`).
+3. If the level is **too low**, the command is refused unless a permission bound to it is granted to the
+   account (`granted = 1`).
+
+Permission ids are stored as a 32-bit mask, so only ids `0`-`31` are valid.
 
 This lets operators grant individual commands without raising the whole account's level - e.g.
 allow a moderator to use `.tele` explicitly.
@@ -54,7 +58,7 @@ allow a moderator to use `.tele` explicitly.
 | :--- | :--- |
 | [`account_banned`](realmd/account_banned.md) | Per-account bans with reason/expiry. |
 | [`ip_banned`](realmd/ip_banned.md) | IP/network bans. |
-| [`allowed_clients`](realmd/allowed_clients.md) | Exact client build/platform whitelist; empty = allow all supported builds. |
+| [`allowed_clients`](realmd/allowed_clients.md) | Exact client build/platform whitelist. Must not be empty: realmd refuses to start without entries. |
 
 ---
 

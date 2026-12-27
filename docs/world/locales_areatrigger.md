@@ -22,7 +22,7 @@ Localized messages for area triggers.
 
 ## Field Breakdown
 
-- <a id="f-entry"></a>**`entry`** - Primary Key. Areatrigger id ([`areatrigger_template`](areatrigger_template.md).entry).
+- <a id="f-entry"></a>**`entry`** - Primary Key. Areatrigger id ([`areatrigger_template`](areatrigger_template.md).id).
 - <a id="f-message_loc1"></a>**`message_loc1`** - Locale 1 text (koKR/frFR/deDE/zhCN/zhTW/esES/esMX/ruRU); empty falls back to the base table.
 - <a id="f-message_loc2"></a>**`message_loc2`** - Locale 2 text (koKR/frFR/deDE/zhCN/zhTW/esES/esMX/ruRU); empty falls back to the base table.
 - <a id="f-message_loc3"></a>**`message_loc3`** - Locale 3 text (koKR/frFR/deDE/zhCN/zhTW/esES/esMX/ruRU); empty falls back to the base table.

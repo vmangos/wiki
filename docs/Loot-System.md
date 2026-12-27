@@ -16,7 +16,7 @@ is referenced from another table (the *loot id*):
 | [`creature_loot_template`](world/creature_loot_template.md) | [`creature_template`](world/creature_template.md).loot_id | Loot id `0` is never rolled; Alterac Valley player-kill loot uses `battleground_template`.player_loot_id into [`reference_loot_template`](world/reference_loot_template.md). |
 | [`pickpocketing_loot_template`](world/pickpocketing_loot_template.md) | [`creature_template`](world/creature_template.md).pickpocket_loot_id | Empty loot id = nothing to pick. |
 | [`skinning_loot_template`](world/skinning_loot_template.md) | [`creature_template`](world/creature_template.md).skinning_loot_id | Also used for herb/mining nodes that are skinnable. |
-| [`disenchant_loot_template`](world/disenchant_loot_template.md) | [`item_template`](world/item_template.md).DisenchantID | |
+| [`disenchant_loot_template`](world/disenchant_loot_template.md) | [`item_template`](world/item_template.md).disenchant_id | |
 | [`gameobject_loot_template`](world/gameobject_loot_template.md) | [`gameobject_template`](world/gameobject_template.md) loot id (`data1` for chest-type objects) | |
 | [`item_loot_template`](world/item_loot_template.md) | [`item_template`](world/item_template.md).entry | Loot contained in items (e.g. clams). |
 | [`fishing_loot_template`](world/fishing_loot_template.md) | Area id ([`skill_fishing_base_level`](world/skill_fishing_base_level.md) zones) | Entry `0` = junk loot on failed catch. |
@@ -37,9 +37,9 @@ Shared columns of all loot templates:
   - Negative value = quest item; the absolute value is the chance, and the item only drops for
     characters on the matching quest.
   - `100` = always.
-- **`groupid`** - rows sharing a non-zero group id form an *equally distributed* group: the
-  server picks one (or more) members per kill so the total chance of the group stays constant.
-  Set-chance groups use per-row chances instead when configured.
+- **`groupid`** - rows sharing a non-zero group id form a group that drops
+  **at most one** item. Rows with a chance are rolled first; if none of them wins, one of the rows with
+  `ChanceOrQuestChance = 0` is picked with equal probability.
 - **`mincountOrRef`**
   - Positive: minimum stack size for this drop.
   - **Negative:** `-reference_entry` - pull items from

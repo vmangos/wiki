@@ -1,12 +1,12 @@
 # Logs Database
 
-The **logs** database is an optional audit/statistics sink: chat logs, trade records, anticheat detections, warden results and instance statistics. Keeping it separate lets heavy logging run without touching gameplay databases.
+The **logs** database is an optional audit/statistics sink: chat logs, trade records, Warden system fingerprints and instance statistics. (Anticheat detections go to a log file instead.) Keeping it separate lets heavy logging run without touching gameplay databases.
 
 ## Tables
 
 - [`instance_creature_kills`](logs/instance_creature_kills.md) - Statistics log of creature kills inside instanced encounters.
 - [`instance_custom_counters`](logs/instance_custom_counters.md) - Generic counters instance scripts increment during progression (used for statistics).
-- [`instance_wipes`](logs/instance_wipes.md) - Logged wipes on boss encounters (duration, attempts).
+- [`instance_wipes`](logs/instance_wipes.md) - Number of wipes per map and boss creature.
 - [`logs_battleground`](logs/logs_battleground.md) - Battleground lifecycle log entries (creation, finish).
 - [`logs_player`](logs/logs_player.md) - Per-player audit log of notable events written when player logging is enabled.
 - [`logs_trade`](logs/logs_trade.md) - Money flow log entries above the configured threshold (loot, quest rewards, trades, mail, GM changes).

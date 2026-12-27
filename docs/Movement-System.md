@@ -40,7 +40,7 @@ With `movement_type = 2` the creature walks a waypoint path stored either in
 [`creature_movement_template`](world/creature_movement_template.md) (path shared by all spawns of an
 entry). The guid-specific path takes precedence.
 
-Each waypoint defines position, wait time, movement flags and - via
+Each waypoint defines position, wait time and - via
 [`creature_movement_scripts`](world/creature_movement_scripts.md) - actions to run when the point is
 reached (say text, cast spells, start scripts…).
 

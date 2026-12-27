@@ -19,7 +19,7 @@ Defines random enchantments for items (e.g., from `random_property` fields).
 ## Field Breakdown
 
 - <a id="f-entry"></a>**`entry`** - Primary Key. Random-property group id referenced from
-  [`item_template`](item_template.md) `RandomProperty`. All rows sharing an entry form one weighted pool.
+  [`item_template`](item_template.md) `random_property`. All rows sharing an entry form one weighted pool.
 - <a id="f-ench"></a>**`ench`** - Primary Key. Enchantment/property id; rolled ids must exist in
   `ItemRandomProperties.dbc`.
 - <a id="f-chance"></a>**`chance`** - Relative weight (0-100). The roller normalises by the pool total:

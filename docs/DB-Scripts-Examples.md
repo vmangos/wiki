@@ -13,8 +13,8 @@ conventions.
 -- 0s: say line 1 → 3s: emote → 5s: say line 2   (delay is in seconds)
 INSERT INTO generic_scripts (id, delay, command, datalong, dataint, comments) VALUES
 (500100, 0, 0 /*TALK*/, 0 /*say*/,    600001, 'line one'),
-(500101, 3, 1 /*EMOTE*/,7 /*EMOTE_ONESHOT_EAT*/, 0,'take a snack'),
-(500102, 5, 0 /*TALK*/, 0,            600002, 'line two');
+(500100, 3, 1 /*EMOTE*/,7 /*EMOTE_ONESHOT_EAT*/, 0,'take a snack'),
+(500100, 5, 0 /*TALK*/, 0,            600002, 'line two');
 ```
 
 All rows share one script id; `delay` sequences them.
@@ -41,7 +41,7 @@ INSERT INTO generic_scripts (id, delay, command, datalong, dataint, comments) VA
 -- delay/reset_delay are in seconds
 INSERT INTO event_scripts (id, delay, command, datalong, datalong2, comments) VALUES
 (500300, 0,  11 /*OPEN_DOOR*/,  123456, 300, 'open GO guid 123456 (auto-resets after 5 min)'),
-(500301, 35, 12 /*CLOSE_DOOR*/, 123456, 0,   'restore closed state');
+(500300, 35, 12 /*CLOSE_DOOR*/, 123456, 0,   'restore closed state');
 ```
 
 Door commands take the **gameobject spawn guid** (`datalong`), not the template entry.
@@ -61,7 +61,7 @@ INSERT INTO gossip_scripts (id, delay, command, datalong, data_flags,
                             x, y, z, o, comments)
 VALUES (500400, 0, 6 /*TELEPORT_TO*/, 0 /*map: Eastern Kingdoms*/,
         0x01 /*swap: act on the player*/,
-        -9464.13, 61.94, 56.34, 2.42, 'send player to Stormwind');
+        -9464.13, 61.94, 56.34, 2.42, 'send player to Goldshire');
 ```
 
 Alternatively cast an existing portal/teleport spell on the player - no coordinates needed:
@@ -79,7 +79,7 @@ VALUES (500401, 0, 15 /*CAST_SPELL*/, 3561 /*Teleport: Stormwind*/, 16 /*friendl
 INSERT INTO generic_scripts (id, delay, command, datalong, datalong2,
                              datalong3, datalong4, dataint, dataint2, dataint3, comments)
 VALUES (500500, 0, 10 /*TEMP_SUMMON_CREATURE*/,
-        12345 /*entry*/, 180000 /*2 min*/, 1 /*unique limit*/,
+        12345 /*entry*/, 180000 /*3 min*/, 1 /*unique limit*/,
         30 /*unique distance*/, 8 /*summon flags: unique temp*/,
         500510 /*its script*/, 1 /*attack target: hostile*/, 'summon attacker');
 ```
@@ -99,15 +99,18 @@ Events gated by phases are described in the [EventAI Examples](EventAI-Examples.
 
 ---
 
-## Stop Everything Gracefully
+## Stop a Script Early
 
 ```sql
-INSERT INTO generic_scripts (id, delay, command, datalong, datalong2, comments)
+-- 0s: stop here if creature 1230 is not alive within 40 yards; otherwise the 3s line plays
+INSERT INTO generic_scripts (id, delay, command, datalong, datalong2, datalong3, dataint, comments)
 VALUES (500700, 0, 31 /*TERMINATE_SCRIPT*/, 1230 /*creature entry*/, 40 /*radius*/,
-        'stop running scripts on nearby copies of this creature');
+        0 /*0 = if not found, 1 = if found*/, 0, 'stop if the partner NPC is missing'),
+       (500700, 3, 0 /*TALK*/, 0, 0, 0, 600020, 'line to the partner');
 ```
 
-Useful so two spawns of the same entry don't fight over the same scene.
+`TERMINATE_SCRIPT` ends the remaining steps of **its own** script; it does not touch scripts running on
+other creatures. With `datalong = 0` it always stops.
 
 ---
 

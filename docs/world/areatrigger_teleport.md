@@ -24,7 +24,7 @@ Defines where area triggers (like dungeon portals) teleport players, and the con
 
 ## Field Breakdown
 
-- <a id="f-id"></a>**`id`** - Primary Key. Areatrigger ID from [`areatrigger_template`](areatrigger_template.md).entry.
+- <a id="f-id"></a>**`id`** - Primary Key. Areatrigger ID from [`areatrigger_template`](areatrigger_template.md).id.
 - <a id="f-patch"></a>**`patch`** - Primary Key. Content patch in which this version is active. The core loads the row with the highest patch value not exceeding the current patch. Patches start at 0 (1.2.4) and go to 10 (1.12.1).
 - <a id="f-name"></a>**`name`** - Name of the destination. Not used by the core - purely descriptive.
 - <a id="f-message"></a>**`message`** - Message sent to the client when the criteria are not met (e.g., "You are not high enough level"). This text is stored in `Areatrigger.db2` in modern clients.

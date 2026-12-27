@@ -20,8 +20,9 @@ mounted folder.
 
 ### git_id (`contrib/git_id/`)
 
-Generates a header with the current git revision so [`uptime`](realmd/uptime.md).revision
-([realmd database](Realmd-Database.md)) and logs can identify the exact build.
+Standalone helper that writes `revision_nr.h` / `revision_sql.h`. The normal build does not use it: the
+revision in the logs and in [`uptime`](realmd/uptime.md).revision comes from the `revision.h` that CMake
+generates.
 
 ---
 
@@ -38,21 +39,25 @@ See [Maps & Pathfinding](Maps-and-Pathfinding.md) for usage and tuning.
 
 ### RealmMerge (`contrib/RealmMerge/`)
 
-Standalone utility that **merges two character databases** into one:
+Standalone utility that prepares **two character databases for merging**:
 
-- Copies accounts/characters/guilds/mail between schemas.
-- On name collisions it renames the incoming character to its guid and sets the rename flag
-  (`at_login_flags |= AT_LOGIN_RENAME`), forcing players to pick a new name at next login.
-- Run it against two source DBs and one target; always take backups first.
+- It renumbers the ids in the **second** database (characters, items, pets, guilds, groups, instances, mail,
+  auctions, tickets…) so they no longer collide with the first. It copies no rows and does not touch
+  accounts; moving the data over is a separate step.
+- On name collisions it renames the character in the second database to its guid and tries to set a rename
+  flag in `at_login_flags`. That column no longer exists in the current schema, so this step needs fixing
+  before use.
+- It changes the second database in place; always take backups first.
 
 ---
 
 ## Watchdog Scripts (`src/mangosd/`)
 
-- `run-mangosd` - launches the world server inside `screen` for easy attach/detach.
+- `run-mangosd` - restarts the world server in an endless loop whenever it exits, appending to
+  `crash.log` and `serverlog`. It does not use `screen`; start it inside `screen`/`tmux` if you want to detach.
 - `monitor-mangosd` - cron-friendly watchdog: kills the process when it exceeds 95 % CPU
-  (stuck-loop guard) and appends the event to a `serverlog` file. Pair with your init system
-  to auto-restart.
+  (stuck-loop guard) and appends the event to a `serverlog` file. As shipped it looks for a process named
+  `mangos-worldd`; change that to `mangosd` or it never finds the server.
 
 ## Runtime Interfaces
 

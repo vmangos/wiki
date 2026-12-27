@@ -14,4 +14,4 @@ Purge list consumed by the `.character clean items` admin command, which destroy
 
 ## Field Breakdown
 
-- <a id="f-entry"></a>**`entry`** - Unique. Item **template entry id** (matched against ([`item_instance`](item_instance).id).
+- <a id="f-entry"></a>**`entry`** - Unique. Item **template entry id** (matched against [`item_instance`](item_instance.md).item_id).

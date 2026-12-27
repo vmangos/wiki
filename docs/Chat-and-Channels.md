@@ -7,10 +7,10 @@ How the chat pipeline and player-managed channels work
 
 ## Built-in Channels
 
-- **General / Trade / LocalDefense / LFG** join automatically per zone/city as on retail 1.12;
-  membership follows zone changes.
-- World-defence and trade behaviour differs per faction; LFG channel is global since patch
-  1.7 timelines (progression-aware).
+- **General / Trade / LocalDefense** are flagged in the client's `ChatChannels.dbc` as joined by default;
+  LookingForGroup is not flagged in the 1.11 and 1.12 clients. Zone changes are followed by the client.
+- World-defence and trade behaviour differs per faction. LookingForGroup is a per-zone channel up to 1.10
+  and global from 1.11 (client data).
 
 ## Custom Channels
 
@@ -42,8 +42,8 @@ From `mangosd.conf`:
 | `ChatFakeMessagePreventing` | strip fake system-style messages |
 | `ChatStrictLinkChecking.Severity/.Kick` | validate `[item]` link payloads to block crafted-link exploits |
 
-Mutes issued by flood control or GMs persist through [`account`](realmd/account.md).mutetime
-([realmd](realmd/account.md)).
+Mutes issued by GMs persist through [`account`](realmd/account.md).mutetime; flood-control mutes are not
+saved.
 
 ---
 

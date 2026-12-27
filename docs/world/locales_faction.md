@@ -26,7 +26,7 @@ Localized faction names and descriptions.
 
 ## Field Breakdown
 
-- <a id="f-entry"></a>**`entry`** - Primary Key. [`faction`](faction.md).entry.
+- <a id="f-entry"></a>**`entry`** - Primary Key. [`faction`](faction.md).id.
 - <a id="f-name_loc1"></a>**`name_loc1`** - Localized faction name.
 - <a id="f-name_loc2"></a>**`name_loc2`** - Localized faction name.
 - <a id="f-name_loc3"></a>**`name_loc3`** - Localized faction name.

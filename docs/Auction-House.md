@@ -27,7 +27,7 @@ Both rates come from `AuctionHouse.dbc` per house and are configurable multiplie
 
 - **Deposit** (charged at listing, lost if the sale fails):
   `SellPrice x stack x (listing_time / 2h) x depositPercent x Rate.Auction.Deposit`,
-  never below `Auction.Deposit.Min`.
+  where `Auction.Deposit.Min` is applied **before** the rate, so a rate below 1 can go under it.
 - **Cut** (taken from the seller when the sale succeeds):
   `cutPercent x final_bid x Rate.Auction.Cut`.
 

@@ -6,7 +6,8 @@ Practical examples for [`creature_ai_events`](world/creature_ai_events.md) +
 [Event Types](world/creature_ai_events.md#event-types).
 
 > Convention: event `id = creature_entry * 100 + n`. Always set
-> `event_flags = 0x01` (EFLAG_REPEATABLE) for recurring events.
+> `event_flags = 0x01` (EFLAG_REPEATABLE) for recurring events; aggro events, and HP events without
+> repeat timers, cannot repeat and use `0`.
 
 ---
 
@@ -17,11 +18,11 @@ Practical examples for [`creature_ai_events`](world/creature_ai_events.md) +
 INSERT INTO creature_ai_events (id, creature_id, event_type, event_chance,
   event_flags, event_param1, event_param2, event_param3, event_param4,
   action1_script, comment)
-VALUES (1230001, 1230, 0 /*TIMER_IN_COMBAT*/, 100, 1, 8000, 14000, 8000, 14000,
-        1230001, 'Fireball timer');
+VALUES (123001, 1230, 0 /*TIMER_IN_COMBAT*/, 100, 1, 8000, 14000, 8000, 14000,
+        123001, 'Fireball timer');
 
 INSERT INTO creature_ai_scripts (id, command, datalong, target_type, comments)
-VALUES (1230001, 15 /*CAST_SPELL*/, 20793, 1 /*hostile*/, 'cast Fireball');
+VALUES (123001, 15 /*CAST_SPELL*/, 20793, 1 /*hostile*/, 'cast Fireball');
 ```
 
 ---
@@ -31,11 +32,11 @@ VALUES (1230001, 15 /*CAST_SPELL*/, 20793, 1 /*hostile*/, 'cast Fireball');
 ```sql
 INSERT INTO creature_ai_events (id, creature_id, event_type, event_chance,
   event_flags, action1_script, comment)
-VALUES (1230002, 1230, 4 /*AGGRO*/, 100, 1, 1230002, 'aggro yell');
+VALUES (123002, 1230, 4 /*AGGRO*/, 100, 0, 123002, 'aggro yell');
 
 INSERT INTO creature_ai_scripts (id, command, datalong, dataint, dataint2,
                                  dataint3, dataint4, comments)
-VALUES (1230002, 0 /*TALK*/, 1 /*yell*/, 500001, 500002, 500003, 500004,
+VALUES (123002, 0 /*TALK*/, 1 /*yell*/, 500001, 500002, 500003, 500004,
         'random aggro line');
 ```
 
@@ -50,15 +51,15 @@ VALUES (1230002, 0 /*TALK*/, 1 /*yell*/, 500001, 500002, 500003, 500004,
 INSERT INTO creature_ai_events (id, creature_id, event_type, event_chance,
   event_flags, event_param1, event_param2, event_param3, event_param4,
   event_inverse_phase_mask, action1_script, comment)
-VALUES (1230003, 1230, 1 /*TIMER_OOC*/, 100, 1, 3000, 3000, 3000, 3000,
-        2 /*skip ph.1*/, 1230003, 'idle line A');
+VALUES (123003, 1230, 1 /*TIMER_OOC*/, 100, 1, 3000, 3000, 3000, 3000,
+        2 /*skip ph.1*/, 123003, 'idle line A');
 
 INSERT INTO creature_ai_scripts (id, command, datalong, dataint, comments)
-VALUES (1230003, 44 /*SET_PHASE*/, 1, 0, 'go to phase 1'),
-       (1230004, 0 /*TALK*/, 0, 500010, 'say line');
+VALUES (123003, 44 /*SET_PHASE*/, 1, 0, 'go to phase 1'),
+       (123003, 0 /*TALK*/, 0, 500010, 'say line');
 ```
 
-Phases gate events through `event_inverse_phase_mask`; use 44/45/46 commands to move between
+Both commands share the script id, so the event runs both. Phases gate events through `event_inverse_phase_mask`; use 44/45/46 commands to move between
 phases.
 
 ---
@@ -68,16 +69,19 @@ phases.
 ```sql
 INSERT INTO creature_ai_events (id, creature_id, event_type, event_chance,
   event_flags, event_param1, event_param2, action1_script, comment)
-VALUES (1230004, 1230, 2 /*HP*/, 100, 1, 50, 50, 1230004, 'adds at 50%');
+VALUES (123004, 1230, 2 /*HP*/, 100, 0, 50, 0, 123004, 'adds at 50%');
 
 INSERT INTO creature_ai_scripts (id, command, datalong, datalong2,
                                  datalong3, datalong4, dataint, comments)
-VALUES (1230004, 10 /*TEMP_SUMMON_CREATURE*/, 12345, 120000,
-        2, 20, 16, 'summon 2 adds for 2 min'),
-       (1230005, 0 /*TALK*/, 1 /*yell*/, 500020, 0, 0, 0, 'shout');
+VALUES (123004, 10 /*TEMP_SUMMON_CREATURE*/, 12345, 120000, 0, 0, 0, 'summon add 1 for 2 min'),
+       (123004, 10 /*TEMP_SUMMON_CREATURE*/, 12345, 120000, 0, 0, 0, 'summon add 2 for 2 min'),
+       (123004, 0 /*TALK*/, 1 /*yell*/, 0, 0, 0, 500020, 'shout');
 ```
 
-`datalong3 = unique_limit`, `datalong4 = unique_distance`, `dataint = summon flags`
+The HP event fires while health is between `event_param1` (max %) and `event_param2` (min %), so the
+minimum must be lower than the maximum. Each summon row creates one creature.
+`datalong3 = unique_limit`, `datalong4 = unique_distance`, `dataint = summon flags` - flag `16` would
+leave the add without its AI
 (see command 10 in [DB Script Tables](DB-Script-Tables.md)).
 
 ---
@@ -87,10 +91,10 @@ VALUES (1230004, 10 /*TEMP_SUMMON_CREATURE*/, 12345, 120000,
 ```sql
 INSERT INTO creature_ai_events (id, creature_id, event_type, event_chance,
   event_flags, event_param1, event_param2, action1_script, comment)
-VALUES (1230005, 1230, 2 /*HP*/, 100, 1, 15, 15, 1230005, 'flee at 15%');
+VALUES (123005, 1230, 2 /*HP*/, 100, 0, 15, 0, 123005, 'flee at 15%');
 
 INSERT INTO creature_ai_scripts (id, command, datalong, comments)
-VALUES (1230005, 47 /*FLEE*/, 1, 'run away seeking help');
+VALUES (123005, 47 /*FLEE*/, 1, 'run away seeking help');
 ```
 
 ---
@@ -100,11 +104,11 @@ VALUES (1230005, 47 /*FLEE*/, 1, 'run away seeking help');
 ```sql
 INSERT INTO creature_ai_events (id, creature_id, event_type, event_chance,
   event_flags, event_param1, action1_script, comment)
-VALUES (1230006, 1230, 22 /*RECEIVE_EMOTE*/, 100, 1, 17 /*TEXTEMOTE_BOW = /bow*/,
-        1230006, 'bow back');
+VALUES (123006, 1230, 22 /*RECEIVE_EMOTE*/, 100, 1, 17 /*TEXTEMOTE_BOW = /bow*/,
+        123006, 'bow back');
 
 INSERT INTO creature_ai_scripts (id, command, datalong, comments)
-VALUES (1230006, 1 /*EMOTE*/, 2 /*EMOTE_ONESHOT_BOW*/, 'return the bow');
+VALUES (123006, 1 /*EMOTE*/, 2 /*EMOTE_ONESHOT_BOW*/, 'return the bow');
 ```
 
 ---

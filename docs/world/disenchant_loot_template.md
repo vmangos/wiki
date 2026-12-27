@@ -22,7 +22,7 @@ Loot tables for disenchanting items - defines what materials drop when an item i
 
 ## Field Breakdown
 
-- <a id="f-entry"></a>**`entry`** - Primary Key. Disenchant loot ID ([`item_template`](item_template.md).DisenchantID).
+- <a id="f-entry"></a>**`entry`** - Primary Key. Disenchant loot ID ([`item_template`](item_template.md).disenchant_id).
 - <a id="f-item"></a>**`item`** - Primary Key. Resulting item ID. (see [`item_template`](item_template.md).entry)
 - <a id="f-ChanceOrQuestChance"></a>**`ChanceOrQuestChance`** - Drop probability (0-100).
 - <a id="f-groupid"></a>**`groupid`** - Loot group; items in same group are mutually exclusive.

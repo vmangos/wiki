@@ -1,6 +1,6 @@
 # character_honor_cp Table
 
-Honor contribution points accumulated during the current honor day (used by the weekly honor calculation).
+Honor contribution points accumulated during the current honor week (used by the weekly honor calculation).
 
 ---
 

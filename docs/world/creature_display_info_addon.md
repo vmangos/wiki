@@ -25,7 +25,7 @@ Addon data for creature display info - bounding radius, combat reach, movement s
 - <a id="f-build"></a>**`build`** (smallint(4) unsigned) - Primary Key. Client build version.
 - <a id="f-bounding_radius"></a>**`bounding_radius`** - Collision radius.
 - <a id="f-combat_reach"></a>**`combat_reach`** - Melee attack reach.
-- <a id="f-speed_walk"></a>**`speed_walk`** - Base walk speed (yards/sec).
-- <a id="f-speed_run"></a>**`speed_run`** - Base run speed (yards/sec).
+- <a id="f-speed_walk"></a>**`speed_walk`** - Walk speed multiplier (usually `1`).
+- <a id="f-speed_run"></a>**`speed_run`** - Run speed multiplier (usually about `1.14`).
 - <a id="f-gender"></a>**`gender`** - `0` male, `1` female, `2` none.
 - <a id="f-display_id_other_gender"></a>**`display_id_other_gender`** - Corresponding display ID for the opposite gender.

@@ -22,7 +22,7 @@ Loot tables for game objects (chests, containers, etc.).
 
 ## Field Breakdown
 
-- <a id="f-entry"></a>**`entry`** - Primary Key. Loot list id referenced by the owner system (see Loot System page). (see [`gameobject_template`](gameobject_template.md).loot_id)
+- <a id="f-entry"></a>**`entry`** - Primary Key. Loot list id referenced by the owner system (see Loot System page). (for chests: [`gameobject_template`](gameobject_template.md).data1)
 - <a id="f-item"></a>**`item`** - Primary Key. [`item_template`](item_template.md).entry granted when this loot line rolls.
 - <a id="f-ChanceOrQuestChance"></a>**`ChanceOrQuestChance`** - Positive = plain % chance · negative = quest drop (% magnitude) · 100 always.
 - <a id="f-groupid"></a>**`groupid`** - Equal-chance group id; rows sharing a group share the drop budget. 0 = independent roll.

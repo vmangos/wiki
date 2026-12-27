@@ -65,10 +65,10 @@ Provides a flexible conditional logic system used by scripts, gossip, quests, te
 | 26 | `CONDITION_ACTIVE_HOLIDAY` | Holiday active (use event instead). | None | `value1` = holiday_id |
 | 27 | `CONDITION_GENDER` | Target gender. | WorldObject | `value1` = 0 (male), 1 (female), 2 (none) |
 | 28 | `CONDITION_IS_PLAYER` | Target is a player or player-owned. | WorldObject | `value1` = 0 (player only), 1 (player owned too) |
-| 29 | `CONDITION_SKILL_BELOW` | Skill less than value (or not known). | Player | `value1` = skill_id, `value2` = skill_value (if 1, true if not known) |
+| 29 | `CONDITION_SKILL_BELOW` | Skill less than value (or not known). | Player | `value1` = skill_id, `value2` = skill_value (an unknown skill only passes when this is 1) |
 | 30 | `CONDITION_REPUTATION_RANK_MAX` | Reputation <= max rank. | Player | `value1` = faction_id, `value2` = max_rank |
 | 31 | `CONDITION_HAS_FLAG` | Source has a flag set. | WorldObject | `value1` = field_id (UpdateFields.h), `value2` = flag |
-| 32 | `CONDITION_LAST_WAYPOINT` | Creature's last waypoint condition. | Creature | `value1` = waypointId, `value2` = 0 (==), 1 (>=), 2 (<=) |
+| 32 | `CONDITION_LAST_WAYPOINT` | Creature's last waypoint condition. | Creature | `value1` = waypointId, `value2` = 0 (`value1` == last), 1 (`value1` >= last), 2 (`value1` <= last) |
 | 33 | `CONDITION_MAP_ID` | Current map ID. | Map | `value1` = map_id |
 | 34 | `CONDITION_INSTANCE_DATA` | Instance script data comparison. | Map | `value1` = index, `value2` = data, `value3` = 0/1/2 |
 | 35 | `CONDITION_MAP_EVENT_DATA` | Scripted map event data comparison. | Map | `value1` = event_id, `value2` = index, `value3` = data, `value4` = 0/1/2 |

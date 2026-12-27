@@ -16,4 +16,4 @@ Spawns game objects only during specific game events.
 ## Field Breakdown
 
 - <a id="f-guid"></a>**`guid`** - Primary Key. Game object GUID ([`gameobject`](gameobject.md).guid).
-- <a id="f-event"></a>**`event`** - Primary Key. Event ID ([`game_event`](game_event.md).entry).
+- <a id="f-event"></a>**`event`** - Primary Key. Event ID ([`game_event`](game_event.md).entry). Positive: spawned only during the event. Negative: **removed** while the event is active.

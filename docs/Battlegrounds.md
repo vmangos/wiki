@@ -17,12 +17,12 @@ VMaNGOS supports the three classic battlegrounds with full C++ implementations i
 | :--- | :--- |
 | [`battleground_template`](world/battleground_template.md) | Per-map definition: level brackets, player limits, start locations, world safe locs. |
 | [`battlemaster_entry`](world/battlemaster_entry.md) | Which NPCs queue players into which battleground (`npc_flags` battlemaster). |
-| [`creature_battleground`](world/creature_battleground.md) | Creatures that only spawn inside a battleground (guards, quest givers). |
-| [`gameobject_battleground`](world/gameobject_battleground.md) | Objects spawned only inside a battleground (flags, bases, buff objects). |
-| [`battleground_events`](world/battleground_events.md) | Timed object/creature state changes during a match (gate openings, capture effects). |
+| [`creature_battleground`](world/creature_battleground.md) | Links creature spawns to a battleground event (guards, spirit guides…). |
+| [`gameobject_battleground`](world/gameobject_battleground.md) | Links gameobject spawns to a battleground event (flags, doors, banners…). |
+| [`battleground_events`](world/battleground_events.md) | Names the event ids used by the two tables above; descriptive. |
 
-Battleground-specific spawns reference these tables instead of the normal
-[`creature`](world/creature.md)/[`gameobject`](world/gameobject.md) spawn tables.
+Battleground spawns still need their normal [`creature`](world/creature.md)/[`gameobject`](world/gameobject.md)
+row; the tables above only tie that spawn's `guid` to an event.
 
 ---
 

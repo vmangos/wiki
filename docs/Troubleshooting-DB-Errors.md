@@ -1,7 +1,7 @@
 # Troubleshooting Startup DB Errors
 
-The world server validates the database at startup and prints `LOG_DBERROR` messages for bad
-rows. This page maps the most common messages to causes and fixes.
+The world server validates the database at startup and writes messages about bad rows to
+`DBErrors.log` (in `LogsDir`). This page maps the most common messages to causes and fixes.
 
 ---
 
@@ -48,7 +48,7 @@ them up.
 
 ## General Workflow
 
-1. **Reproduce**: restart mangosd and capture full log (`grep LOG_DBERROR`).
+1. **Reproduce**: restart mangosd and read `DBErrors.log`.
 2. **Fix data, not code**: these errors are almost always data bugs.
 3. **Reload where possible**: many stores support `.reload <store>` commands
    ([GM Commands](GM-Commands.md)); otherwise restart.

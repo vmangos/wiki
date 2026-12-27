@@ -59,7 +59,7 @@ The following tables all use the same column structure described below:
 
 | Field | Description |
 |-------|-------------|
-| `id` | Script ID that links to the parent table (e.g., [`quest_template`](world/quest_template.md).CompleteScript, [`gameobject`](world/gameobject.md).script_id, etc.). All rows with the same `id` belong to the same script. Often the ID is arbitrary, but some tables have conventions (e.g., multiplying a creature ID by 100). |
+| `id` | Script ID that links to the parent table (e.g., [`quest_template`](world/quest_template.md).CompleteScript, [`gossip_menu`](world/gossip_menu.md).script_id, etc.). All rows with the same `id` belong to the same script. Often the ID is arbitrary, but some tables have conventions (e.g., multiplying a creature ID by 100). |
 | `delay` | **Seconds** to wait before executing this command after the script starts. Multiple commands with the same `id` can have different delays to create sequences. For [`creature_ai_scripts`](world/creature_ai_scripts.md), this field is **ignored** (commands run instantly). |
 | `priority` | Execution order when multiple commands have the same delay. Lower values execute first. |
 
@@ -144,7 +144,7 @@ The meaning of `datalong`, `datalong2-4`, and `dataint` fields depends entirely 
 | 26 | ATTACK_START | unused | unused | unused | unused | unused | unused | unused | unused |
 | 27 | UPDATE_ENTRY | creature_entry | unused | unused | unused | unused | unused | unused | unused |
 | 28 | STAND_STATE | stand_state | unused | unused | unused | unused | unused | unused | unused |
-| 29 | MODIFY_THREAT | target | unused | unused | unused | unused | unused | unused | unused |
+| 29 | MODIFY_THREAT (also `x` = percent) | target (`8` = all attackers) | unused | unused | unused | unused | unused | unused | unused |
 | 30 | SEND_TAXI_PATH | taxi_path_id | unused | unused | unused | unused | unused | unused | unused |
 | 31 | TERMINATE_SCRIPT | creature_entry | search_radius | flags | unused | unused | unused | unused | unused |
 | 32 | TERMINATE_CONDITION | condition_id | fail_quest | flags | unused | unused | unused | unused | unused |
@@ -260,7 +260,7 @@ The `data_flags` field modifies how sources and targets are handled.
 | Flag | Name | Description |
 | :---: | :--- | :--- |
 | 0x01 | SF_GENERAL_SWAP_INITIAL_TARGETS | Swap the initial source and target before execution. |
-| 0x02 | SF_GENERAL_SWAP_FINAL_TARGETS | Swap the final source and target after execution (for subsequent commands). |
+| 0x02 | SF_GENERAL_SWAP_FINAL_TARGETS | Swap source and target after `target_type` has been resolved, just before this command runs. Affects only this command. |
 | 0x04 | SF_GENERAL_TARGET_SELF | Force the target to be the source itself. |
 | 0x08 | SF_GENERAL_ABORT_ON_FAILURE | If the command fails (e.g., target not found), abort the entire script. |
 | 0x10 | SF_GENERAL_SKIP_MISSING_TARGETS | If the target is missing, skip this command but continue the script. |
@@ -276,7 +276,8 @@ Many fields reference other tables:
 - `datalong` (when command = 16 PLAY_SOUND) → [`sound_entries`](world/sound_entries.md).id
 - `datalong` (when commands = 17 CREATE_ITEM, 40 REMOVE_ITEM) → [`item_template`](world/item_template.md).entry
 - `datalong` (when commands = 10 TEMP_SUMMON_CREATURE, 56 REMOVE_GUARDIANS) → [`creature_template`](world/creature_template.md).entry
-- `datalong` (when commands = 76 SUMMON_OBJECT, 81 DESPAWN_GAMEOBJECT) → [`gameobject_template`](world/gameobject_template.md).entry
+- `datalong` (when command = 76 SUMMON_OBJECT) → [`gameobject_template`](world/gameobject_template.md).entry
+- `datalong` (when command = 81 DESPAWN_GAMEOBJECT) → [`gameobject`](world/gameobject.md).guid (spawn)
 - `condition_id` → [`conditions`](world/conditions.md).condition_entry
 - `x`, `y`, `z`, `o` → World coordinates (must be within valid map limits)
 

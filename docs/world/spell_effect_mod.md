@@ -34,24 +34,27 @@ Overrides spell effect parameters (e.g., damage, radius, target) for custom tuni
 
 ## Field Breakdown
 
+> `-1` (the default) keeps the original value. Do not use `NULL`: the core reads it
+> as `0` and overwrites the field.
+
 - <a id="f-Id"></a>**`Id`** - Primary Key. Spell ID. (see [`spell_template`](spell_template.md).entry)
 - <a id="f-EffectIndex"></a>**`EffectIndex`** - Primary Key. Which effect slot (0-2) the row modifies.
 - <a id="f-Effect"></a>**`Effect`** - Replacement effect type.
-- <a id="f-EffectDieSides"></a>**`EffectDieSides`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectBaseDice"></a>**`EffectBaseDice`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectDicePerLevel"></a>**`EffectDicePerLevel`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectRealPointsPerLevel"></a>**`EffectRealPointsPerLevel`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectBasePoints"></a>**`EffectBasePoints`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectAmplitude"></a>**`EffectAmplitude`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectPointsPerComboPoint"></a>**`EffectPointsPerComboPoint`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectChainTarget"></a>**`EffectChainTarget`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectMultipleValue"></a>**`EffectMultipleValue`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectMechanic"></a>**`EffectMechanic`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectImplicitTargetA"></a>**`EffectImplicitTargetA`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectImplicitTargetB"></a>**`EffectImplicitTargetB`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectRadiusIndex"></a>**`EffectRadiusIndex`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectApplyAuraName"></a>**`EffectApplyAuraName`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectItemType"></a>**`EffectItemType`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectMiscValue"></a>**`EffectMiscValue`** - Override for the same-named `effect` template field; only provided values replace client data.
-- <a id="f-EffectTriggerSpell"></a>**`EffectTriggerSpell`** - Override for the same-named `effect` template field; only provided values replace client data.
+- <a id="f-EffectDieSides"></a>**`EffectDieSides`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectBaseDice"></a>**`EffectBaseDice`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectDicePerLevel"></a>**`EffectDicePerLevel`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectRealPointsPerLevel"></a>**`EffectRealPointsPerLevel`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectBasePoints"></a>**`EffectBasePoints`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectAmplitude"></a>**`EffectAmplitude`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectPointsPerComboPoint"></a>**`EffectPointsPerComboPoint`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectChainTarget"></a>**`EffectChainTarget`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectMultipleValue"></a>**`EffectMultipleValue`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectMechanic"></a>**`EffectMechanic`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectImplicitTargetA"></a>**`EffectImplicitTargetA`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectImplicitTargetB"></a>**`EffectImplicitTargetB`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectRadiusIndex"></a>**`EffectRadiusIndex`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectApplyAuraName"></a>**`EffectApplyAuraName`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectItemType"></a>**`EffectItemType`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectMiscValue"></a>**`EffectMiscValue`** - Override for the same-named `effect` template field; `-1` keeps the original value.
+- <a id="f-EffectTriggerSpell"></a>**`EffectTriggerSpell`** - Override for the same-named `effect` template field; `-1` keeps the original value.
 - <a id="f-Comment"></a>**`Comment`** - Human note.

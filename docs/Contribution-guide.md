@@ -70,11 +70,11 @@ In order to contribute your changes back to the public repository you will need 
 
 `git push --set-upstream origin <new_branch_name>`
 
-You may delete the "server" folder that was downloaded at the end, as that is **not a copy of the new branch** you created, but the default branch of your fork. To clone the newly created branch type this:
+You may delete the "core" folder that was downloaded at the end, as that is **not a copy of the new branch** you created, but the default branch of your fork. To clone the newly created branch type this:
 
 `git clone -b <new_branch_name> http://github.com/<your_user_name>/<fork_repo_name>`
 
-You can now start working on your fix using the local copy of the new branch. When you are done and want to push the changes back to github, navigate to the cloned "server" folder with the command prompt and use the following commands.
+You can now start working on your fix using the local copy of the new branch. When you are done and want to push the changes back to github, navigate to the cloned "core" folder with the command prompt and use the following commands.
 
 - `git status`
 

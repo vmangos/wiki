@@ -25,12 +25,13 @@ Escalation: `.ban character|account|ip <name> <duration> <reason>`
 .gobject add <entry>             ; spawn object at your feet
 .npc move <target or guid>       ; reposition NPC to your current target location
 .gobject move <guid> <X> <Y> <Z> ; reposition object to set location
-.npc spawn del <target or guid>  ; remove NPC (DB row stays until cleanup)
-.gobject del <guid>              ; remove object (DB row stays until cleanup)
+.npc spawn del <target or guid>  ; remove NPC (also deletes the DB row)
+.gobject del <guid>              ; remove object (also deletes the DB row)
 .go xyz x y z [map]              ; travel yourself
 ```
 
-For permanent spawns still write SQL; live spawns are runtime state.
+These commands write to the world database immediately: added spawns survive a restart and deletions are
+permanent. Use a test server, or write the SQL yourself, if you need a reviewable change.
 
 ## 3. Test a Quest End-to-End
 
@@ -72,9 +73,10 @@ See [Game Events](Game-Events.md).
 Rather than raising an account's level, bind single commands through RBAC:
 
 ```sql
-INSERT INTO rbac_command_permissions (command, permission_id) VALUES ('tele', 900);
+INSERT INTO rbac_permissions (id, name) VALUES (10, 'Teleport');   -- ids 0-31 only
+INSERT INTO rbac_command_permissions (command, permission_id) VALUES ('tele', 10);
 INSERT INTO rbac_account_permissions (account_id, permission_id, granted)
-VALUES (<account>, 900, 1);
+VALUES (<account>, 10, 1);
 ```
 
 Details: [Security & RBAC](Security-RBAC.md).

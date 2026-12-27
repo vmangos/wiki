@@ -43,7 +43,9 @@ migrations already applied (see [Database Setup](Database-Setup.md)).
 
 ## Threading Model (mangosd)
 
-- **Map update threads** - `MapUpdate.Threads`; each thread advances the maps assigned to it.
+- **Map update threads** - `MapUpdate.Instanced.UpdateThreads` for instanced maps; on continents
+  `MapUpdate.ObjectsUpdate.MaxThreads`, `MapUpdate.VisibilityUpdate.MaxThreads`,
+  `MapUpdate.Continents.MTCells.Threads` and `Continents.MotionUpdate.Threads`.
 - **Network threads** - `Network.Threads`, plus separate packet-broadcast workers.
 - **Database worker/async connections** - per-database `.Connections` (sync SELECT pool),
   `.WorkerThreads` (background writes).
@@ -56,19 +58,21 @@ Tuning knobs for all of these are documented in the `mangosd.conf`.
 | Interface | Config | Default port | Notes |
 | :--- | :--- | :---: | :--- |
 | Console | `Console.Enable` | stdin | local CLI; runs same command set |
-| Remote Access (RA) | `Ra.Enable`, `Ra.IP`, `Ra.Port` | 3443 | telnet-style socket; `Ra.MinAccountLevel` gate, `Ra.Restricted` limits to localhost-listed IPs when enabled |
+| Remote Access (RA) | `Ra.Enable`, `Ra.IP`, `Ra.Port` | 3443 | telnet-style socket; `Ra.MinAccountLevel` gate, `Ra.Restricted` blocks console-level commands when enabled (it does not filter IPs; use `Ra.IP` or a firewall for that) |
 | SOAP | `SOAP.Enabled`, `SOAP.IP`, `SOAP.Port` | 7878 | HTTP endpoint for scripted command execution |
 
 All three expose the commands documented in the [GM Commands Reference](GM-Commands.md);
-console-only commands are marked there. Example SOAP call against the default bind:
+console-only commands are marked there. SOAP needs the login of an account with level 6
+(Administrator) and runs commands at console level. Example call against the default bind:
 
 ```bash
-curl --header "Content-Type: text/xml; charset=utf-8" \
+curl --user admin:password \
+     --header "Content-Type: text/xml; charset=utf-8" \
      --header 'SOAPAction: "urn:MangosServer"' \
      --data @- http://127.0.0.1:7878/ <<'XML'
 <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
- <soap:Body><m:executeCommand xmlns:m="urn:MANGOS">
-   <m:command>server info</m:command>
+ <soap:Body><m:executeCommand xmlns:m="urn:MaNGOS">
+   <command>server info</command>
  </m:executeCommand></soap:Body>
 </soap:Envelope>
 XML

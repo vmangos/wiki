@@ -23,6 +23,6 @@ Defines spawn pools - groups of spawns that collectively follow a spawn limit.
 - <a id="f-entry"></a>**`entry`** - Primary Key. Pool ID.
 - <a id="f-max_limit"></a>**`max_limit`** - Maximum number of active spawns from this pool at once.
 - <a id="f-description"></a>**`description`** - Comment.
-- <a id="f-flags"></a>**`flags`** - Pool flags.
-- <a id="f-instance"></a>**`instance`** - Continent-instance region id used only with the `ContinentsInstanciate` config enabled (0 = shared/world); ignored for instanced (dungeon) maps.
+- <a id="f-flags"></a>**`flags`** - Pool flags: `0x1` = auto-spawn (`POOL_FLAG_AUTO_SPAWN`, managed by the core), `0x2` = `max_limit` scales linearly with population above 2,500 players (`POOL_FLAG_MAXLIMIT_SCALING_LINEAR`).
+- <a id="f-instance"></a>**`instance`** - Continent-instance region id used only with the `Continents.Instanciate` config enabled (0 = shared/world); ignored for instanced (dungeon) maps.
 - <a id="f-patch_max"></a><a id="f-patch_min"></a>**`patch_min` / `patch_max`** - Client patch range.

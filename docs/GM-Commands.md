@@ -15,7 +15,7 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
 | 6 | Administrator |
 | 7 | Console |
 
-**759 commands** documented.
+**834 commands** documented.
 
 ## Command List
 
@@ -38,15 +38,19 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
   - **`ahbot reload`** · min. level **6** (Administrator)<br>Reload table and config
   - **`ahbot update`** · min. level **6** (Administrator)<br>Add items for sale
 - **`angle`** · min. level **1** (Moderator) *(not from console)*
+- **`announce`** · min. level **4** (Basic Admin)
 - **`anticheat`** · min. level **2** (Ticket Master) *(not from console)*
 - **`antispam`** · min. level **2** (Ticket Master)
   - **`antispam add`** · min. level **2** (Ticket Master)
+  - **`antispam remove`** · min. level **4** (Basic Admin)
+  - **`antispam removereplace`** · min. level **4** (Basic Admin)
   - **`antispam replace`** · min. level **2** (Ticket Master)
 - **`aoedamage`** · min. level **3** (Game Master) *(not from console)*
 - **`auction`** · min. level **2** (Ticket Master) *(not from console)*
   - **`auction alliance`** · min. level **2** (Ticket Master) *(not from console)*
   - **`auction goblin`** · min. level **2** (Ticket Master) *(not from console)*
   - **`auction horde`** · min. level **2** (Ticket Master) *(not from console)*
+- **`aura`** · min. level **4** (Basic Admin) *(not from console)*
 - **`ban`** · min. level **2** (Ticket Master)
   - **`ban account`** · min. level **3** (Game Master)
   - **`ban allip`** · min. level **6** (Administrator)
@@ -107,12 +111,20 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
       - **`character deleted list account`** · min. level **3** (Game Master)
       - **`character deleted list name`** · min. level **3** (Game Master)
     - **`character deleted old`** · min. level **7** (Console)
+    - **`character deleted restore`** · min. level **4** (Basic Admin)
   - **`character erase`** · min. level **7** (Console)
   - **`character fillflys`** · min. level **3** (Game Master)
   - **`character hasitem`** · min. level **2** (Ticket Master)
   - **`character level`** · min. level **5** (Developer)
+  - **`character premade`** · min. level **4** (Basic Admin) *(not from console)*
+    - **`character premade gear`** · min. level **4** (Basic Admin) *(not from console)*
+    - **`character premade savegear`** · min. level **5** (Developer) *(not from console)*
+    - **`character premade savespec`** · min. level **5** (Developer) *(not from console)*
+    - **`character premade spec`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`character race`** · min. level **4** (Basic Admin)
   - **`character rename`** · min. level **3** (Game Master)
   - **`character reputation`** · min. level **2** (Ticket Master)
+  - **`character skin`** · min. level **4** (Basic Admin)
 - **`charge`** · min. level **3** (Game Master) *(not from console)*
 - **`cheat`** · min. level **3** (Game Master) *(not from console)*
   - **`cheat beastmaster`** · min. level **3** (Game Master) *(not from console)*
@@ -122,9 +134,9 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
   - **`cheat criticals`** · min. level **3** (Game Master) *(not from console)*
   - **`cheat debuffs`** · min. level **3** (Game Master) *(not from console)*
   - **`cheat debugtargetinfo`** · min. level **3** (Game Master) *(not from console)*
-  - **`cheat fixedz`** · min. level **3** (Game Master) *(not from console)*
   - **`cheat fly`** · min. level **3** (Game Master) *(not from console)*
   - **`cheat god`** · min. level **3** (Game Master) *(not from console)*
+  - **`cheat gravity`** · min. level **3** (Game Master) *(not from console)*
   - **`cheat ignoretriggers`** · min. level **3** (Game Master) *(not from console)*
   - **`cheat immunenpc`** · min. level **3** (Game Master) *(not from console)*
   - **`cheat immunepc`** · min. level **3** (Game Master) *(not from console)*
@@ -230,6 +242,8 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
   - **`event disable`** · min. level **5** (Developer)
   - **`event enable`** · min. level **5** (Developer)
   - **`event list`** · min. level **3** (Game Master)
+  - **`event start`** · min. level **4** (Basic Admin)
+  - **`event stop`** · min. level **4** (Basic Admin)
 - **`explorecheat`** · min. level **2** (Ticket Master) *(not from console)*
 - **`fear`** · min. level **3** (Game Master) *(not from console)*
 - **`freeze`** · min. level **2** (Ticket Master) *(not from console)*
@@ -282,6 +296,8 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
   - **`gobject ufinfo`** · min. level **5** (Developer) *(not from console)*
   - **`gobject use`** · min. level **3** (Game Master) *(not from console)*
 - **`gocorpse`** · min. level **2** (Ticket Master) *(not from console)*
+- **`gold`** · min. level **4** (Basic Admin)
+  - **`gold remove`** · min. level **4** (Basic Admin) *(not from console)*
 - **`goname`** · min. level **2** (Ticket Master) *(not from console)*
 - **`gps`** · min. level **1** (Moderator) *(not from console)*
 - **`group`** · min. level **3** (Game Master)
@@ -297,20 +313,32 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
 - **`guid`** · min. level **1** (Moderator) *(not from console)*
 - **`guild`** · min. level **3** (Game Master)
   - **`guild create`** · min. level **3** (Game Master)
+  - **`guild delete`** · min. level **4** (Basic Admin)
   - **`guild invite`** · min. level **3** (Game Master)
   - **`guild rank`** · min. level **3** (Game Master)
+  - **`guild rename`** · min. level **4** (Basic Admin)
   - **`guild showlog`** · min. level **3** (Game Master)
   - **`guild uninvite`** · min. level **3** (Game Master)
 - **`help`** · min. level **0** (Player)
 - **`hidearea`** · min. level **2** (Ticket Master) *(not from console)*
 - **`honor`** · min. level **3** (Game Master) *(not from console)*
+  - **`honor add`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`honor addkill`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`honor reset`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`honor setrp`** · min. level **4** (Basic Admin) *(not from console)*
   - **`honor show`** · min. level **2** (Ticket Master) *(not from console)*
 - **`hover`** · min. level **2** (Ticket Master) *(not from console)*
 - **`instance`** · min. level **2** (Ticket Master)
+  - **`instance continents`** · min. level **4** (Basic Admin)
   - **`instance getdata`** · min. level **3** (Game Master) *(not from console)*
+  - **`instance groupunbind`** · min. level **4** (Basic Admin) *(not from console)*
   - **`instance listbinds`** · min. level **3** (Game Master) *(not from console)*
+  - **`instance perfinfos`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`instance savedata`** · min. level **4** (Basic Admin) *(not from console)*
   - **`instance setdata`** · min. level **3** (Game Master) *(not from console)*
   - **`instance smartrebind`** · min. level **2** (Ticket Master) *(not from console)*
+  - **`instance stats`** · min. level **4** (Basic Admin)
+  - **`instance switch`** · min. level **4** (Basic Admin) *(not from console)*
   - **`instance unbind`** · min. level **3** (Game Master) *(not from console)*
 - **`itemmove`** · min. level **3** (Game Master) *(not from console)*
 - **`kick`** · min. level **2** (Ticket Master)
@@ -327,6 +355,7 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
   - **`learn all_myspells`** · min. level **5** (Developer) *(not from console)*
   - **`learn all_mytalents`** · min. level **5** (Developer) *(not from console)*
   - **`learn all_mytaxis`** · min. level **2** (Ticket Master) *(not from console)*
+  - **`learn all_quests`** · min. level **3** (Game Master) *(not from console)*
   - **`learn all_recipes`** · min. level **3** (Game Master) *(not from console)*
   - **`learn all_trainer`** · min. level **3** (Game Master) *(not from console)*
 - **`levelup`** · min. level **3** (Game Master) *(not from console)*
@@ -347,6 +376,9 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
 - **`log`** · min. level **3** (Game Master)
 - **`lookup`** · min. level **1** (Moderator)
   - **`lookup account`** · min. level **3** (Game Master)
+    - **`lookup account email`** · min. level **4** (Basic Admin) *(not from console)*
+    - **`lookup account ip`** · min. level **4** (Basic Admin) *(not from console)*
+    - **`lookup account iponline`** · min. level **4** (Basic Admin) *(not from console)*
     - **`lookup account name`** · min. level **3** (Game Master) *(not from console)*
   - **`lookup area`** · min. level **2** (Ticket Master)
   - **`lookup creature`** · min. level **2** (Ticket Master)
@@ -360,6 +392,8 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
   - **`lookup player`** · min. level **1** (Moderator)
     - **`lookup player account`** · min. level **3** (Game Master) *(not from console)*
     - **`lookup player character`** · min. level **2** (Ticket Master) *(not from console)*
+    - **`lookup player email`** · min. level **4** (Basic Admin) *(not from console)*
+    - **`lookup player ip`** · min. level **4** (Basic Admin) *(not from console)*
     - **`lookup player name`** · min. level **1** (Moderator) *(not from console)*
   - **`lookup pool`** · min. level **2** (Ticket Master)
   - **`lookup quest`** · min. level **2** (Ticket Master)
@@ -380,30 +414,67 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
   - **`mmap testarea`** · min. level **3** (Game Master) *(not from console)*
   - **`mmap unload`** · min. level **6** (Administrator) *(not from console)*
 - **`modify`** · min. level **2** (Ticket Master) *(not from console)*
+  - **`modify accessories`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify agility`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify ap`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify arcane`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify armor`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify aspeed`** · min. level **2** (Ticket Master) *(not from console)*
+  - **`modify block`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify boundrad`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify bwalk`** · min. level **2** (Ticket Master) *(not from console)*
+  - **`modify castspeed`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify combreach`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify crit`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify dodge`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify drunk`** · min. level **2** (Ticket Master) *(not from console)*
   - **`modify emotestate`** · min. level **3** (Game Master) *(not from console)*
   - **`modify energy`** · min. level **3** (Game Master) *(not from console)*
   - **`modify exhaustion`** · min. level **3** (Game Master) *(not from console)*
   - **`modify faction`** · min. level **3** (Game Master) *(not from console)*
+  - **`modify fire`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify fly`** · min. level **2** (Ticket Master) *(not from console)*
+  - **`modify frost`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify gender`** · min. level **3** (Game Master) *(not from console)*
+  - **`modify haircolor`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify hairstyle`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify holy`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify honor`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify hp`** · min. level **3** (Game Master) *(not from console)*
+  - **`modify intellect`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify mainspeed`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify mana`** · min. level **3** (Game Master) *(not from console)*
+  - **`modify money`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify morph`** · min. level **3** (Game Master) *(not from console)*
   - **`modify mount`** · min. level **3** (Game Master) *(not from console)*
+  - **`modify nature`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify offspeed`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify parry`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify rage`** · min. level **3** (Game Master) *(not from console)*
+  - **`modify rangeap`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify rangecrit`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify rangespeed`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify rep`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify scale`** · min. level **3** (Game Master) *(not from console)*
+  - **`modify shadow`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify skincolor`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify speed`** · min. level **2** (Ticket Master) *(not from console)*
+  - **`modify spellcrit`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify spellpower`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify spirit`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify stamina`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`modify strength`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify swim`** · min. level **2** (Ticket Master) *(not from console)*
+  - **`modify tp`** · min. level **4** (Basic Admin) *(not from console)*
   - **`modify xprate`** · min. level **0** (Player) *(not from console)*
 - **`mount`** · min. level **3** (Game Master) *(not from console)*
 - **`movegens`** · min. level **2** (Ticket Master) *(not from console)*
 - **`mute`** · min. level **1** (Moderator)
+- **`nameaura`** · min. level **4** (Basic Admin) *(not from console)*
 - **`namedie`** · min. level **3** (Game Master) *(not from console)*
 - **`namego`** · min. level **2** (Ticket Master) *(not from console)*
 - **`neargrave`** · min. level **2** (Ticket Master) *(not from console)*
+- **`notify`** · min. level **4** (Basic Admin)
 - **`npc`** · min. level **1** (Moderator) *(not from console)*
   - **`npc additem`** · min. level **5** (Developer) *(not from console)*
   - **`npc addweapon`** · min. level **3** (Game Master) *(not from console)*
@@ -501,6 +572,8 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
 - **`possess`** · min. level **3** (Game Master) *(not from console)*
 - **`pvp`** · min. level **3** (Game Master) *(not from console)*
 - **`quest`** · min. level **3** (Game Master) *(not from console)*
+  - **`quest add`** · min. level **4** (Basic Admin) *(not from console)*
+  - **`quest complete`** · min. level **4** (Basic Admin) *(not from console)*
   - **`quest remove`** · min. level **3** (Game Master) *(not from console)*
   - **`quest status`** · min. level **3** (Game Master) *(not from console)*
 - **`quit`** · min. level **7** (Console)
@@ -629,6 +702,7 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
   - **`reset spells`** · min. level **5** (Developer)
   - **`reset stats`** · min. level **5** (Developer)
   - **`reset talents`** · min. level **3** (Game Master)
+- **`respawn`** · min. level **4** (Basic Admin) *(not from console)*
 - **`revive`** · min. level **3** (Game Master)
 - **`save`** · min. level **0** (Player) *(not from console)*
 - **`saveall`** · min. level **6** (Administrator)
@@ -767,6 +841,7 @@ Every chat/console command registered by `ChatHandler::getCommandTable()` (`src/
   - **`wareffort setgongtime`** · min. level **5** (Developer)
   - **`wareffort setresource`** · min. level **5** (Developer)
   - **`wareffort setstage`** · min. level **5** (Developer)
+- **`wchange`** · min. level **4** (Basic Admin) *(not from console)*
 - **`whispers`** · min. level **1** (Moderator) *(not from console)*
 - **`world`** · min. level **6** (Administrator) *(not from console)*
   - **`world cansee`** · min. level **6** (Administrator) *(not from console)*

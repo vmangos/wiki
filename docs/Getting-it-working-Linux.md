@@ -81,6 +81,37 @@ The server requires a large amount of data from the client in order to operate. 
 
 The server requires a MariaDB (or MySQL) database to store all account, character, and world data.
 
+### MariaDB 13.1 and newer: set `old_mode` first
+
+From MariaDB 13.1 on, `utf8` means `utf8mb4` by default, and the import stops with
+*"Specified key was too long; max key length is 1000 bytes"*. Before creating the databases,
+open the MariaDB server configuration file:
+
+| Distribution | File |
+| :--- | :--- |
+| Arch | `/etc/my.cnf.d/server.cnf` |
+| Fedora | `/etc/my.cnf.d/mariadb-server.cnf` |
+| Debian, Ubuntu | `/etc/mysql/mariadb.conf.d/50-server.cnf` |
+
+Add the `old_mode` line under the `[mariadb]` section (add the section at the end of the file if it is missing):
+
+```ini
+[mariadb]
+old_mode=UTF8_IS_UTF8MB3
+```
+
+Then restart MariaDB:
+
+```bash
+sudo systemctl restart mariadb
+```
+
+To check it, run this; it should print `UTF8_IS_UTF8MB3`:
+
+```bash
+mariadb -u root -p -N -e "SELECT @@old_mode;"
+```
+
 ### Set username and password for DB (to reuse in following steps)
 
 We'll use the default `mangos`/`mangos` expected by the server configuration files. If you change them, remember to update the configs later.
@@ -95,7 +126,7 @@ read -sp "Database password [mangos]: " DB_PASS; echo; DB_PASS=${DB_PASS:-mangos
 ```bash
 mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS realmd DEFAULT CHARSET utf8 COLLATE utf8_general_ci; CREATE DATABASE IF NOT EXISTS mangos DEFAULT CHARSET utf8 COLLATE utf8_general_ci; CREATE DATABASE IF NOT EXISTS characters DEFAULT CHARSET utf8 COLLATE utf8_general_ci; CREATE DATABASE IF NOT EXISTS logs DEFAULT CHARSET utf8 COLLATE utf8_general_ci; CREATE USER IF NOT EXISTS '${DB_USER}'@'localhost' IDENTIFIED BY '${DB_PASS}'; GRANT ALL PRIVILEGES ON realmd.* TO '${DB_USER}'@'localhost'; GRANT ALL PRIVILEGES ON mangos.* TO '${DB_USER}'@'localhost'; GRANT ALL PRIVILEGES ON characters.* TO '${DB_USER}'@'localhost'; GRANT ALL PRIVILEGES ON logs.* TO '${DB_USER}'@'localhost'; FLUSH PRIVILEGES;"
 ```
-*You will be prompted for the MySQL root password.*
+*You will be prompted for the MySQL root password. On MySQL 5.5 or 5.6, leave out `IF NOT EXISTS` after `CREATE USER`.*
 
 ### Importing the database
 
