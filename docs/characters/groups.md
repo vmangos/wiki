@@ -1,6 +1,6 @@
 # groups Table
 
-Party and raid group headers (leader, loot rules, difficulty).
+Party and raid group headers (leader, loot rules, raid flag, target icons).
 
 ---
 

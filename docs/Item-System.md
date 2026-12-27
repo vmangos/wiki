@@ -15,18 +15,18 @@ The full `class` table (0-15, from `enum ItemClass`) lives on the
 
 | Group | Fields | Purpose |
 | :--- | :--- | :--- |
-| Identity | `entry`, `patch`, `class`, `subclass`, `name`, `displayid`, quality/inventory | what it *is* and looks like |
-| Requirements | `ItemLevel`, `RequiredLevel`, `RequiredSkill`, `RequiredSpell`, `RequiredReputation*`, `AllowedClasses`? | who can use it |
+| Identity | `entry`, `patch`, `class`, `subclass`, `name`, `display_id`, `quality`, `inventory_type` | what it *is* and looks like |
+| Requirements | `item_level`, `required_level`, `required_skill`, `required_spell`, `required_reputation_*`, `allowable_class`, `allowable_race` | who can use it |
 | Combat | `armor`, `block`, weapon damage fields (`dmg_min1..5`, `dmg_type1..5`, delay), stat blocks (`stat_type1..10`, `stat_value1..10`) | combat contribution |
 | Resistances | `holy_res` … `arcane_res` | passive resists |
 | Spells | `spellid_1..5`, `spelltrigger_1..5`, `spellcharges_*`, `spellcooldown_*`, `spellcategory*` | on-use/on-equip effects |
-| Enchant / disenchant | `RandomProperty` group id, `DisenchantID` | see below and [Loot System](Loot-System.md) |
-| Economy | `BuyPrice`, `SellPrice`, `MaxCount`, `BuyCount`, vendor references via [`npc_vendor`](world/npc_vendor.md) | trade rules |
+| Enchant / disenchant | `random_property` group id, `disenchant_id` | see below and [Loot System](Loot-System.md) |
+| Economy | `buy_price`, `sell_price`, `max_count`, `buy_count`, vendor references via [`npc_vendor`](world/npc_vendor.md) | trade rules |
 | Loot containers | [`item_loot`](characters/item_loot.md) via [`item_loot_template`](world/item_loot_template.md) | clams etc. |
 
 ### Random Properties
 
-[`item_template`](world/item_template.md).RandomProperty selects a weighted pool in
+[`item_template`](world/item_template.md).random_property selects a weighted pool in
 [`item_enchantment_template`](world/item_enchantment_template.md); one entry of that pool becomes
 the item's `random_property_id`.
 

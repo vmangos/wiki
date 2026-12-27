@@ -12,20 +12,20 @@ How dungeon and raid instances are created, saved and reset
 | Type | Meaning | Reset behaviour |
 | :---: | :--- | :--- |
 | 0 | Common/Continent (Eastern Kingdoms, Kalimdor) | never resets |
-| 1 | Dungeon (5-man) | saves on boss kill; reset by schedule |
-| 2 | Raid (40/20-man) | same as dungeon with longer `reset_delay` |
+| 1 | Dungeon (5-man) | temporary save with a rolling timer of at least two hours, extended by kills |
+| 2 | Raid (40/20-man) | permanent bind after certain boss kills; reset by schedule |
 | 3 | Battleground | handled by the [Battlegrounds](Battlegrounds.md) system |
 
 (`enum MapTypes`, `src/game/Database/DBCEnums.h`; vanilla has no arena map type.)
 
-`reset_delay` on the map defines the days between resets; the actual schedule lives per map in [`instance_reset`](characters/instance_reset.md).
+For raids, `reset_delay` on the map defines the days between resets; the actual schedule lives per map in [`instance_reset`](characters/instance_reset.md).
 
 ---
 
 ## Instance Saves & Binds
 
-- When a group kills a save-triggering encounter, an entry is created in
-  [`instance`](characters/instance.md) and binds are recorded for:
+- The [`instance`](characters/instance.md) row is created together with the instance. On entering, a
+  temporary bind is recorded; certain raid kills make it permanent. Binds are stored for:
   - each player → [`character_instance`](characters/character_instance.md)
   - the group → [`group_instance`](characters/group_instance.md)
 - Bound players re-enter the *same* instance id until it resets.

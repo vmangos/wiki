@@ -25,7 +25,7 @@ Key groups explained: [Quest System](Quest-System.md). Column list:
 ## 2. Give & Take
 
 ```sql
--- offered by our NPC (creature_questrelation = giver)
+-- offered by our NPC (creature_questrelation = giver); it needs npc_flags bit 2 (quest giver)
 INSERT INTO creature_questrelation (id, quest) VALUES (90001, 90002);
 
 -- turned in to the same NPC
@@ -35,8 +35,8 @@ INSERT INTO creature_involvedrelation (id, quest) VALUES (90001, 90002);
 ## 3. The Objective Item
 
 ```sql
-INSERT INTO item_template (entry, class, name, display_id, Quality, Flags,
-                           Bonding, BuyPrice, SellPrice, InventoryType, stackable)
+INSERT INTO item_template (entry, class, name, display_id, quality, flags,
+                           bonding, buy_price, sell_price, inventory_type, stackable)
 VALUES (900001, 12 /*quest item*/, 'Crier Token', 6440, 1, 32768, 1, 25, 6, 0, 5);
 ```
 

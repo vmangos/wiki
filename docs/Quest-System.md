@@ -53,9 +53,10 @@ Stored per player in the characters database:
 
 ## Conditions
 
-`RequiredCondition` gates availability with a [conditions](world/conditions.md) row; EventAI can
-react to quest lifecycle via `EVENT_T_QUEST_ACCEPT` / `EVENT_T_QUEST_COMPLETE`
-([EventAI types](world/creature_ai_events.md#event-types)).
+`RequiredCondition` gates availability with a [conditions](world/conditions.md) row.
+
+To react to a quest being accepted or completed, use its `StartScript` / `CompleteScript`. The EventAI types
+`EVENT_T_QUEST_ACCEPT` / `EVENT_T_QUEST_COMPLETE` are not implemented and are skipped at load.
 
 ---
 

@@ -162,13 +162,13 @@ Defines all quest data: objectives, rewards, requirements, text, and emote seque
 - <a id="f-LimitTime"></a>**`LimitTime`** - Time limit (seconds).
 - <a id="f-QuestFlags"></a>**`QuestFlags`** - Flags.
 - <a id="f-SpecialFlags"></a>**`SpecialFlags`** - Special flags (e.g., `1` repeatable, `2` exploration/event).
-- <a id="f-NextQuestId"></a><a id="f-PrevQuestId"></a>**`PrevQuestId` / `NextQuestId`** - Quest chain links.
-- <a id="f-ExclusiveGroup"></a>**`ExclusiveGroup`** - Shared group (only one quest in group can be active).
+- <a id="f-NextQuestId"></a><a id="f-PrevQuestId"></a>**`PrevQuestId` / `NextQuestId`** - Quest chain links. A positive `PrevQuestId` must be **rewarded** first; a negative one must be **currently in the quest log**.
+- <a id="f-ExclusiveGroup"></a>**`ExclusiveGroup`** - Positive: only one quest of the group can be taken. Negative: all quests of the group must be done before a quest that has one of them as `PrevQuestId` becomes available.
 - <a id="f-BreadcrumbForQuestId"></a>**`BreadcrumbForQuestId`** - Lead-in quest pointing at the target quest X given here.
   This quest is acceptable only while X itself is takeable (it hides behind X's own prerequisites);
   while this breadcrumb is active/incomplete, X cannot be accepted.
 - <a id="f-NextQuestInChain"></a>**`NextQuestInChain`** - Next quest in chain.
-- <a id="f-SrcItemCount"></a><a id="f-SrcItemId"></a>**`SrcItemId` / `SrcItemCount`** - Source item required.
+- <a id="f-SrcItemCount"></a><a id="f-SrcItemId"></a>**`SrcItemId` / `SrcItemCount`** - Item given to the player when the quest is accepted.
 - <a id="f-SrcSpell"></a>**`SrcSpell`** - Spell cast to start quest.
 - <a id="f-Details"></a><a id="f-Objectives"></a><a id="f-Title"></a>**`Title` / `Details` / `Objectives`** - Quest text.
 - <a id="f-OfferRewardText"></a>**`OfferRewardText`** - Text shown when completing.
@@ -187,8 +187,8 @@ Defines all quest data: objectives, rewards, requirements, text, and emote seque
 - <a id="f-RewXP"></a>**`RewXP`** - Experience reward.
 - <a id="f-RewOrReqMoney"></a>**`RewOrReqMoney`** - Money reward (or cost).
 - <a id="f-RewMoneyMaxLevel"></a>**`RewMoneyMaxLevel`** - Max-level money reward.
-- <a id="f-RewSpell"></a>**`RewSpell`** - Spell reward (learn spell).
-- <a id="f-RewSpellCast"></a>**`RewSpellCast`** - Spell cast on completion.
+- <a id="f-RewSpell"></a>**`RewSpell`** - Reward spell shown to the player. Cast on completion only if `RewSpellCast` is `0`.
+- <a id="f-RewSpellCast"></a>**`RewSpellCast`** - Spell cast on completion instead of `RewSpell`.
 - <a id="f-RewMailDelaySecs"></a><a id="f-RewMailMoney"></a><a id="f-RewMailTemplateId"></a>**`RewMailTemplateId` / `RewMailDelaySecs` / `RewMailMoney`** - Mail reward.
 - <a id="f-PointMapId"></a><a id="f-PointOpt"></a><a id="f-PointX"></a><a id="f-PointY"></a>**`PointMapId` / `PointX` / `PointY` / `PointOpt`** - Map POI for quest objective.
 - <a id="f-DetailsEmote1"></a><a id="f-DetailsEmote2"></a><a id="f-DetailsEmote3"></a><a id="f-DetailsEmote4"></a><a id="f-DetailsEmoteDelay1"></a><a id="f-DetailsEmoteDelay2"></a><a id="f-DetailsEmoteDelay3"></a><a id="f-DetailsEmoteDelay4"></a>**`DetailsEmote1-4` / `DetailsEmoteDelay1-4`** - Emotes during quest details.

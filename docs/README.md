@@ -21,6 +21,7 @@ These pages are aimed at helping contributors with setting up the server environ
 * [Character Database](Characters-Database.md)
 * [World Database](World-Database.md)
 * [Logs Database](Logs-Database.md)
+* [Database Setup](Database-Setup.md)
 
 ### Core systems:
 
@@ -57,6 +58,11 @@ These pages are aimed at helping contributors with setting up the server environ
 * [Outdoor PvP](Outdoor-PvP.md)
 * [LFG & Meeting Stones](LFG-Meeting-Stones.md)
 * [Data Lifecycle](Data-Lifecycle.md)
+* [Server Architecture](Server-Architecture.md)
+* [Anticheat](Anticheat.md)
+* [Auction House Bot](Auction-House-Bot.md)
+* [Player Bots](Player-Bots.md)
+* [Tickets](Tickets.md)
 
 ### Examples:
 
@@ -74,6 +80,8 @@ These pages are aimed at helping contributors with setting up the server environ
 
 * [GM Commands reference](GM-Commands.md)
 * [DB Script Tables](DB-Script-Tables.md)
+* [Security & RBAC](Security-RBAC.md)
+* [Troubleshooting DB Errors](Troubleshooting-DB-Errors.md)
 
 ### Tools:
 

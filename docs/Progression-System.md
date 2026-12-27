@@ -50,8 +50,10 @@ Changing an NPC's stats for patch 1.10 therefore means **adding a new row** with
 and `patch = 8` (or higher) rather than editing the existing one.
 
 Used by: [`creature_template`](world/creature_template.md), [`gameobject_template`](world/gameobject_template.md), [`quest_template`](world/quest_template.md), [`creature_addon`](world/creature_addon.md),
-[`areatrigger_teleport`](world/areatrigger_teleport.md), [`battleground_template`](world/battleground_template.md), [`forbidden_items`](world/forbidden_items.md), [`map_template`](world/map_template.md),
+[`areatrigger_teleport`](world/areatrigger_teleport.md), [`battleground_template`](world/battleground_template.md), [`map_template`](world/map_template.md),
 [`creature_onkill_reputation`](world/creature_onkill_reputation.md), [`game_event_creature_data`](world/game_event_creature_data.md).
+
+[`forbidden_items`](world/forbidden_items.md) also has a `patch` column, but there it is a cutoff, not a version.
 
 ### `patch_min` / `patch_max` - "this row exists only within a range"
 

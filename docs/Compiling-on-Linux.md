@@ -168,7 +168,7 @@ Now let's configure our project. Make another directory called `build` next to t
 ```
 mkdir build
 cd build
-cmake ../core -DCMAKE_BUILD_TYPE=Release -DSUPPORTED_CLIENT_BUILD=5875 -DUSE_EXTRACTORS=0 -DCMAKE_INSTALL_PREFIX=~/vmangos
+cmake ../core -DCMAKE_BUILD_TYPE=Release -DSUPPORTED_CLIENT_BUILD=5875 -DBUILD_EXTRACTORS=1 -DCMAKE_INSTALL_PREFIX=~/vmangos
 ```
 
 As you can see, you'll need to set a couple of settings when calling CMake. Here is what each of these means.
@@ -181,7 +181,7 @@ This setting lets you choose if you want to compile in Debug or Release mode. Th
 
 Since this is a progressive emulator, you can specify the exact client version to support. The build number of the final Vanilla patch 1.12.1 is 5875. You can see your client's build number in the lower left corner of the login screen. Only the final version of each major patch is supported. That means you can play with 1.8.4, but not 1.8.0 for example.
 
-#### USE_EXTRACTORS=0
+#### BUILD_EXTRACTORS=1
 
 The server needs the map terrain data in order to know where anything is located. This data is extracted from the game client using several tools, which you can choose to build with this setting. If you already have the map files from somewhere else, then you can set this to 0.
 

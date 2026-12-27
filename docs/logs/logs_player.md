@@ -1,6 +1,6 @@
 # logs_player Table
 
-Per-player audit log of notable account/character events, written by the core when the corresponding `LogDB.*` player-logging categories are enabled in `mangosd.conf`.
+Per-player audit log of notable account/character events, written by the core when the corresponding `LogsDB.*` player-logging categories are enabled in `mangosd.conf`.
 
 ---
 
@@ -44,17 +44,17 @@ Per-player audit log of notable account/character events, written by the core wh
 
 ### type Values
 
-All rows are valid members of the column `enum`. The core only persists a subset to this table, selected by the `LogDB.*` config settings in `mangosd.conf`:
+All rows are valid members of the column `enum`. The core only persists a subset to this table, selected by the `LogsDB.*` config settings in `mangosd.conf`:
 
-| `LogDB.*` setting | Recorded `type` value(s) |
+| `LogsDB.*` setting | Recorded `type` value(s) |
 | :--- | :--- |
-| `LogDB.Chat` | Chat |
-| `LogDB.Battlegrounds` | BG |
-| `LogDB.Characters` | Character |
-| `LogDB.Loot` | Loot |
-| `LogDB.LevelUp` | LevelUp |
-| `LogDB.Trades` | MoneyTrade |
-| `LogDB.GM` | GM, GMCritical |
+| `LogsDB.Chat` | Chat |
+| `LogsDB.Battlegrounds` | BG |
+| `LogsDB.Characters` | Character |
+| `LogsDB.Loot` | Loot |
+| `LogsDB.LevelUp` | LevelUp |
+| `LogsDB.Trades` | MoneyTrade |
+| `LogsDB.GM` | GM, GMCritical |
 
 The values actually written are therefore: **Chat, BG, Character, Loot, LevelUp, MoneyTrade, GM, GMCritical**. The remaining `enum` members (Basic, WorldPacket, Honor, RA, DBError, DBErrorFix, ClientIds, Performance, ChatSpam, Anticheat) are defined in the `enum` but are not currently recorded by the core.
 

@@ -76,8 +76,8 @@ The `event_type` field defines when the event triggers. The meaning of `event_pa
 | 16 | `EVENT_T_FRIENDLY_MISSING_BUFF` | Friendly unit missing an aura. | spell_id | radius | repeat_min | repeat_max |
 | 17 | `EVENT_T_SUMMONED_UNIT` | A creature was summoned. | creature_id | repeat_min | repeat_max | - |
 | 18 | `EVENT_T_TARGET_MANA` | Victim mana percentage. | mana_max% | mana_min% | repeat_min | repeat_max |
-| 19 | `EVENT_T_QUEST_ACCEPT` | Player accepts a quest from the creature. | quest_id | - | - | - |
-| 20 | `EVENT_T_QUEST_COMPLETE` | Player completes a quest from the creature. | quest_id | - | - | - |
+| 19 | `EVENT_T_QUEST_ACCEPT` | **Not implemented** - skipped at load. | quest_id | - | - | - |
+| 20 | `EVENT_T_QUEST_COMPLETE` | **Not implemented** - skipped at load. | quest_id | - | - | - |
 | 21 | `EVENT_T_REACHED_HOME` | Creature returned to its home position. | - | - | - | - |
 | 22 | `EVENT_T_RECEIVE_EMOTE` | Creature receives an emote. | emote_id | condition_id | cond_value1 | cond_value2 |
 | 23 | `EVENT_T_AURA` | Creature has a specific aura/stack count. | spell_id | stack_count | repeat_min | repeat_max |

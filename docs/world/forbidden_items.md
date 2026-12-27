@@ -1,6 +1,6 @@
 # forbidden_items Table
 
-Items that are forbidden from being used or obtained in certain patches.
+Items that cannot be obtained in certain patches. The core uses it to filter loot and vendors; it does not stop players from using items they already have.
 
 ---
 
@@ -18,4 +18,4 @@ Items that are forbidden from being used or obtained in certain patches.
 
 - <a id="f-entry"></a>**`entry`** - Primary Key. Item ID. (see [`item_template`](item_template.md).entry)
 - <a id="f-patch"></a>**`patch`** - Patch version.
-- <a id="f-after_or_before"></a>**`after_or_before`** - `0` = item removed at `patch`; forbidden from that patch onward. `1` = item added at `patch`; forbidden until that patch.
+- <a id="f-after_or_before"></a>**`after_or_before`** - `0` = item removed at `patch`; forbidden from that patch onward. `1` = item forbidden up to **and including** `patch`; available from the next patch.

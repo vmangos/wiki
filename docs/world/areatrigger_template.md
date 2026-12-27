@@ -1,6 +1,6 @@
 # areatrigger_template Table
 
-Defines the location, size, and shape of all area triggers. These are invisible boxes that cause effects when a player enters them. Note: Areariggers are triggered by the client; the server only verifies the player's position. To add new triggers, you must also edit `AreaTrigger.dbc` in the client. Rows in the DBC must be ordered by map ID; otherwise, client-side triggers may break.
+Defines the location, size, and shape of all area triggers. These are invisible boxes that cause effects when a player enters them. Note: Areatriggers are triggered by the client; the server only verifies the player's position. To add new triggers, you must also edit `AreaTrigger.dbc` in the client. Rows in the DBC must be ordered by map ID; otherwise, client-side triggers may break.
 
 ---
 

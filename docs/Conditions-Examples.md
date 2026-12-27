@@ -29,11 +29,15 @@ Examples for the [conditions](world/conditions.md) system. Every condition sourc
 Only Horde players see this greeting text:
 
 ```sql
-INSERT INTO conditions (condition_entry, type, value1) VALUES
-(900001, 6 /*TEAM*/, 67 /*Horde*/);
+-- the world database already contains this condition, so look up its id
+SELECT condition_entry FROM conditions
+WHERE type = 6 /*TEAM*/ AND value1 = 67 /*Horde*/ AND value2 = 0 AND value3 = 0 AND value4 = 0 AND flags = 0;
 
-UPDATE gossip_menu SET condition_id = 900001 WHERE entry = 5000;
+UPDATE gossip_menu SET condition_id = 2 /*the id found above*/ WHERE entry = 5000;
 ```
+
+> Identical conditions cannot be stored twice (unique key over type, values and flags). If an `INSERT`
+> fails with *Duplicate entry*, reuse the existing row.
 
 ## Example: Vendor Item Only With Reputation
 
@@ -72,9 +76,12 @@ WHERE menu_id = 5000 AND id = 2;
 Combine states by making an `AND` condition:
 
 ```sql
-INSERT INTO conditions (condition_entry, type, value1) VALUES
-(900005, -1 /*AND*/, 900004);
+-- quest 90002 active AND exalted (the two conditions created above)
+INSERT INTO conditions (condition_entry, type, value1, value2) VALUES
+(900005, -1 /*AND*/, 900004, 900002);
 ```
+
+`AND`/`OR` need at least two valid condition ids; with only one the row is skipped at load.
 
 ## Example: Area-Restricted Aura via spell_area
 
@@ -84,21 +91,22 @@ player is inside a zone:
 
 ```sql
 INSERT INTO spell_area (spell, area, autocast) VALUES
-(40075, 1 /*Dun Morogh*/, 1);
+(31906 /*Lordaeron's Blessing*/, 1 /*Dun Morogh*/, 1);
 ```
 
 The aura is removed automatically when the player leaves the area. To gate other sources by
-level instead, use a LEVEL condition with an operator:
+level instead, use a LEVEL condition with an operator (this exact one already exists, as
+`condition_entry` 1011, so pick your own level):
 
 ```sql
 INSERT INTO conditions (condition_entry, type, value1, value2) VALUES
-(900006, 15 /*LEVEL*/, 20, 1 /*equal or higher than*/);
+(900006, 15 /*LEVEL*/, 23, 1 /*equal or higher than*/);
 ```
 
 ## Example: Patch-Gated Teleport
 
 ```sql
--- areatrigger only usable while content patch <= 3 (pre-1.5 timeline)
+-- areatrigger only usable while content patch <= 3 (up to and including 1.5)
 INSERT INTO conditions (condition_entry, type, value1, value2) VALUES
 (900007, 24 /*WOW_PATCH*/, 3, 2 /*<=*/);
 ```

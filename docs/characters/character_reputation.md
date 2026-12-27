@@ -32,9 +32,9 @@ Reputation standing per faction for every character.
 | 1 | Faction shown in the reputation pane |
 | 2 | *At War* toggled for the faction |
 | 4 | Faction hidden from the client reputation pane |
-| 8 | Visibility forced by core (e.g. during events) |
-| 16 | At-war/peace state forced by core |
-| 32 | Faction marked inactive by player (XP gain off) |
-| 64 | Rival faction (forced hostile) |
+| 8 | Forced hidden: overrides bit 1 (used for the opposite team's factions) |
+| 16 | Peace forced: overrides *At War* (own team's factions) |
+| 32 | Faction marked inactive by the player (moved in the list only; no effect on gains) |
+| 64 | Rival faction marker; does not force hostility |
 
 > Bits 8, 16 and 64 are core-managed but can appear in saved rows; bit 32 is explicitly restored from the DB at load.

@@ -22,7 +22,7 @@ Defines battleground entrance portals that players can use to join the queue.
 
 ## Field Breakdown
 
-- <a id="f-id"></a>**`id`** - Primary Key. Areatrigger ID from [`areatrigger_template`](areatrigger_template.md).entry.
+- <a id="f-id"></a>**`id`** - Primary Key. Areatrigger ID from [`areatrigger_template`](areatrigger_template.md).id.
 - <a id="f-name"></a>**`name`** - Name of the battleground. Not used by the core - purely descriptive.
 - <a id="f-team"></a>**`team`** - Faction allowed to use this entrance:
   - `469` - Alliance

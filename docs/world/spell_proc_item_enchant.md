@@ -15,5 +15,5 @@ Defines proc rates for item enchantments (PPM).
 
 ## Field Breakdown
 
-- <a id="f-entry"></a>**`entry`** - Primary Key. Enchantment spell ID. (see [`spell_template`](spell_template.md).entry)
+- <a id="f-entry"></a>**`entry`** - Primary Key. ID of the spell that procs (not the spell that applies the enchant). (see [`spell_template`](spell_template.md).entry)
 - <a id="f-ppmRate"></a>**`ppmRate`** - Procs per minute rate.

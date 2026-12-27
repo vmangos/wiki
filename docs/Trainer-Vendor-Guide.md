@@ -27,15 +27,14 @@ Everything needed to build functional trainers and vendors. Sources:
 
 ```sql
 INSERT INTO npc_trainer (entry, spell, spellcost, reqskill, reqskillvalue, reqlevel)
-VALUES (90001, 133 /*Fireball*/, 120, 0, 0, 1);
+VALUES (90001, 1173 /*teaches Fireball rank 2 (143)*/, 100, 0, 0, 6);
 ```
 
-- `spell`: the *learned* spell id; rank chains from [`spell_chain`](world/spell_chain.md)
-  let you teach only the highest rank; the core offers all ranks automatically.
+- `spell`: the id of a **teaching** spell (one with the *Learn Spell* effect), not of the ability itself.
+  `1173` teaches Fireball rank 2 (`143`); using `143` directly is rejected at load as a "non-learning spell".
+- Every rank needs its own row; ranks are not added automatically.
 - `reqskill`/`reqskillvalue`: profession requirement (e.g. requires 150 Enchanting).
 - `reqlevel`: character level gate.
-- Row with `spell = 0` acts as a **header** (category label) when followed by spells sharing
-  the next rows' grouping.
 
 ### Templates
 
@@ -44,10 +43,10 @@ Instead of repeating lists per NPC, bind many NPCs to one list:
 ```sql
 UPDATE creature_template SET trainer_id = 42 WHERE entry IN (90001, 90002);
 INSERT INTO npc_trainer_template (entry, spell, spellcost, reqlevel) VALUES
-(42, 133, 120, 1), (42, 143, 240, 6);
+(42, 1173, 100, 6), (42, 1198 /*teaches Fireball rank 3 (145)*/, 600, 12);
 ```
 
-A trainer uses either its own [`npc_trainer`](world/npc_trainer.md) rows or its `trainer_id` template, not both.
+A trainer offers its own [`npc_trainer`](world/npc_trainer.md) rows **and** those of its `trainer_id` template combined.
 
 ---
 
@@ -58,18 +57,17 @@ A trainer uses either its own [`npc_trainer`](world/npc_trainer.md) rows or its 
 ```sql
 UPDATE creature_template SET npc_flags = npc_flags | 4 WHERE entry = 90003;
 
-INSERT INTO npc_vendor (entry, item, maxcount, incrtime, item_template_flags_note)
-VALUES (90003, 2589 /*Linen Cloth*/, 0, 0, NULL);
+INSERT INTO npc_vendor (entry, item, maxcount, incrtime)
+VALUES (90003, 2589 /*Linen Cloth*/, 0, 0);
 ```
 
 - `maxcount = 0` → unlimited stock.
 - `maxcount > 0` + `incrtime` → restocking limited supply (items sold per interval).
 - `condition_id` gates visibility per player ([conditions](world/conditions.md)).
 
-### Extended Vendor Columns
+### Pricing
 
-Extended columns such as `extended_cost` (honor tokens) are TBC-era but tolerated;
-in vanilla pricing comes solely from the item's `BuyPrice`.
+The price comes from the item's `buy_price`; there is no `extended_cost` column.
 
 ### Templates
 

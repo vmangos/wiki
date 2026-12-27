@@ -10,14 +10,19 @@ greeted with /bow, and drops a custom item. Everything is database-only.
 ```sql
 INSERT INTO creature_template
 (entry, name, subname, display_id1, level_min, level_max, faction, npc_flags,
- gossip_menu_id, ai_name, movement_type, rank, script_name)
+ gossip_menu_id, ai_name, movement_type, rank, unit_class, script_name)
 VALUES
 (90001, 'Stormwind Town Crier', 'Herald of Goldshire', 4975, 60, 60, 12,
- 1, 90001, 'EventAI', 0, 0, '');
+ 3, 65001, 'EventAI', 0, 0, 1, '');
 ```
 
 - `faction = 12` - stormwind-friendly.
-- `npc_flags = 1` - gossip enabled.
+- `npc_flags = 3` - gossip (1) + quest giver (2); the latter is needed by the
+  [custom quest tutorial](Tutorial-Custom-Quest.md).
+- `gossip_menu_id = 65001` - must fit `gossip_menu.entry`, which cannot exceed 65535.
+- `unit_class = 1` - warrior stats. **Do not leave this out:** the column defaults to `0`, which has no
+  row in [`creature_classlevelstats`](world/creature_classlevelstats.md), and the server refuses to
+  start (*"Missing creature CLS data for `class` = 0"*).
 - `ai_name = 'EventAI'` - table-driven AI (see [AI System](AI-System.md)).
 
 Check the exact column names in [`creature_template`](world/creature_template.md) - the table
@@ -37,10 +42,10 @@ Pick an unused `guid`; `map 0` = Eastern Kingdoms. Movement types are explained 
 ## 3. Greeting Text
 
 ```sql
--- menu id 90001 shows text 90001
+-- menu id 65001 shows text 90001
 INSERT INTO broadcast_text (entry, male_text) VALUES (90001, 'Hail, traveler! Need directions?');
 INSERT INTO npc_text (ID, BroadcastTextID0) VALUES (90001, 90001);
-INSERT INTO gossip_menu (entry, text_id) VALUES (90001, 90001);
+INSERT INTO gossip_menu (entry, text_id) VALUES (65001, 90001);
 ```
 
 Flow details: [Gossip System](Gossip-System.md).
@@ -49,9 +54,11 @@ Flow details: [Gossip System](Gossip-System.md).
 
 ```sql
 -- event: on receive emote → action scripts 900010 and 900011
-INSERT INTO creature_ai_events (id, creature_id, event_type, event_chance, event_param1,
+INSERT INTO creature_ai_events (id, creature_id, event_type, event_chance,
+                                event_flags, event_param1,
                                 action1_script, action2_script, comment)
-VALUES (9000101, 90001, 22 /*RECEIVE_EMOTE*/, 100, 17 /*TEXTEMOTE_BOW = /bow*/,
+VALUES (9000101, 90001, 22 /*RECEIVE_EMOTE*/, 100,
+        1 /*repeatable*/, 17 /*TEXTEMOTE_BOW = /bow*/,
         900010, 900011, 'Crier bows back');
 
 INSERT INTO creature_ai_scripts (id, command, datalong, dataint, comments)
@@ -86,4 +93,4 @@ Add rows to [`locales_creature`](world/locales_creature.md) and
 .reload creature_template -- after template edits
 ```
 
-Watch the server log for `LOG_DBERROR` lines mentioning your entries.
+Check `DBErrors.log` (in the server's `LogsDir`) for lines mentioning your entries.

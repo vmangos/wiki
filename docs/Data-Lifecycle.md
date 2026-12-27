@@ -24,11 +24,12 @@ grace period (CharDelete.KeepDays)          [characters.deleted_time]
 Config (`mangosd.conf`):
 
 - `CharDelete.Method` - 0 = remove instantly, 1 = keep for N days.
-- `CharDelete.MinLevel` - levels at/below bypass the grace period.
-- `CharDelete.KeepDays` - grace window length.
+- `CharDelete.MinLevel` - characters **below** this level are always removed instantly.
+- `CharDelete.KeepDays` - grace window length; `0` keeps deleted characters forever.
 
 While in the window the row keeps `deleted_account/deleted_name/deleted_time`
-([characters](characters/characters.md)) so the name is protected but the slot freed.
+([characters](characters/characters.md)) so the character can be restored. Both the slot and the
+**name** are freed; if someone has taken the name meanwhile, restore under a new one.
 
 ---
 

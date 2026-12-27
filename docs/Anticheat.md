@@ -26,8 +26,8 @@ Sources: `src/game/Anticheat/`.
 - Actions per detection level (log, notify, kick, ban) are controlled by the
   `Anticheat.*` settings - 125 of them, documented in the
   `mangosd.conf`.
-- Detections are written to the unified [`logs_player`](logs/logs_player.md) table
-  (`type = 'Anticheat'`).
+- Detections are written to the file set by `LogFile.Anticheat` (default `Anticheat.log`), not to the
+  logs database.
 
 ---
 
@@ -41,8 +41,8 @@ for Windows (`WardenWin.cpp`) and macOS (`WardenMac.cpp`):
   scan definitions come from the [`warden_scans`](world/warden_scans.md) world table.
 - The server schedules scans via `Warden.NumScans`, `Warden.ScanFrequency`,
   `Warden.ClientResponseDelay` etc. (`mangosd.conf`).
-- Scan outcomes are written to [`logs_player`](logs/logs_player.md)
-  (`type = 'Anticheat'`).
+- Scan outcomes go to the same log file; client system fingerprints are stored in the
+  `system_fingerprint_usage` table.
 - Enable/disable per platform with `Warden.WinEnabled` / `Warden.OSXEnabled`.
 
 > Warden only works with clients whose Warden module matches what the server expects; it is

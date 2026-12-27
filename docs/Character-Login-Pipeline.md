@@ -1,7 +1,8 @@
 # Character Login Pipeline
 
 What the server loads when a player logs in, and which tables feed it. The query set lives in
-`Player::_LoadFrom` / `PLAYER_LOGIN_QUERY_*` (`src/game/Objects/Player.cpp`).
+`PLAYER_LOGIN_QUERY_*` (`src/game/Handlers/CharacterHandler.cpp`); the results are applied in
+`src/game/Objects/Player.cpp`.
 
 ---
 

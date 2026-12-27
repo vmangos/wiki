@@ -27,7 +27,7 @@ Two sources feed the bot:
   | `bid` | Starting bid price (copper) |
   | `buyout` | Buyout price (copper) |
 
-- **Command**: `.ahbot update <item> …` adds items at runtime; `.ahbot reload` re-reads
+- **Command**: `.ahbot update` (no arguments) runs a listing pass immediately; `.ahbot reload` re-reads
   table and config (Administrator level - see [GM Commands](GM-Commands.md)).
 
 ---

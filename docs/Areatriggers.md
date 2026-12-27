@@ -22,8 +22,9 @@ tables.
 ## How It Works
 
 1. The client detects entry into an `AreaTrigger.dbc` volume and notifies the server.
-2. The server looks up the trigger id in each table above; all matching behaviours apply
-   (a trigger can teleport **and** run a script).
+2. The server looks up the trigger id in each table above; several can apply
+   (a trigger can run a script **and** teleport), but tavern and battleground-entrance triggers stop
+   there, so a teleport on the same trigger never runs.
 3. Teleports respect level/quest requirements configured on the row and can be blocked by
    conditions where supported.
 
@@ -34,10 +35,11 @@ tables.
 - **Custom portal**: add a row to [`areatrigger_teleport`](world/areatrigger_teleport.md) with destination coordinates, or use
   [`areatrigger_scripts`](world/areatrigger_scripts.md) + command 6 `TELEPORT_TO` when you need conditions
   ([conditions](world/conditions.md)).
-- **Dungeon entrance with ghost entrance**: set `ghost_entrance_map/x/y/z` so dead players
-  enter at the graveyard side.
-- **Explore quests**: reference the areatrigger id from
-  `quest_template.ReqCreatureOrGOId*`-style exploration objectives and link it in
+- **Dungeon entrance with ghost entrance**: set `ghost_entrance_map/x/y` in
+  [`map_template`](world/map_template.md) to the outside entrance, so players who die inside are sent to
+  a graveyard near it.
+- **Explore quests**: set `SpecialFlags` bit `2` (exploration/event) on the
+  [`quest_template`](world/quest_template.md) row and link the areatrigger id to the quest in
   [`areatrigger_involvedrelation`](world/areatrigger_involvedrelation.md).
 
 ---

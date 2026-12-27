@@ -15,5 +15,5 @@ Associates area triggers with quest completion. When a player enters the trigger
 
 ## Field Breakdown
 
-- <a id="f-id"></a>**`id`** - Primary Key. Areatrigger ID from [`areatrigger_template`](areatrigger_template.md).entry.
+- <a id="f-id"></a>**`id`** - Primary Key. Areatrigger ID from [`areatrigger_template`](areatrigger_template.md).id.
 - <a id="f-quest"></a>**`quest`** - Quest ID from [`quest_template`](quest_template.md).entry. This quest will be completed when the player reaches the trigger. The quest must have the special flag `QUEST_SPECIAL_FLAG_EXPLORATION_OR_EVENT` (2) set.

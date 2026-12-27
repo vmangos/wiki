@@ -44,7 +44,7 @@ Account credentials and per-account settings (username, password hash/verifier, 
   reconnect and world-server authentication until replaced by the next login.
 - <a id="f-v"></a>**`v`** - SRP6 verifier, never a plain password.
 - <a id="f-s"></a>**`s`** - SRP6 salt used with `v` for the secure login handshake.
-- <a id="f-token_key"></a>**`token_key`** - Authenticator token key when 2FA is enabled. (2FA secrets are stored in `security`).
+- <a id="f-token_key"></a>**`token_key`** - Not used by the core (2FA secrets are stored in `security`).
 - <a id="f-email"></a>**`email`** - Account e-mail (password recovery / identification).
 - <a id="f-joindate"></a>**`joindate`** - Registration date.
 - <a id="f-last_ip"></a>**`last_ip`** - IP of the most recent login.

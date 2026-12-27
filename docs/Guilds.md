@@ -1,14 +1,13 @@
 # Guild System
 
-Guilds in VMaNGOS span the world DB (templates for ranks) and the characters database
-(roster state).
+Guilds are stored entirely in the characters database; the default ranks are created by the core.
 
 ---
 
 ## Creation
 
 - A player buys a guild charter from a petition NPC (`GUILD_CHARTER_COST` = 1000 copper / 10 s)
-  and collects **exactly 9 signatures** (the client hard-caps at 9)
+  and collects `MinPetitionSigns` signatures (config, 0-9, default 9; the client caps at 9)
   (`PetitionsHandler.cpp`):
   [`petition`](characters/petition.md) + [`petition_sign`](characters/petition_sign.md).
 - One signature per account (`player_account` guard).
@@ -20,12 +19,13 @@ Guilds in VMaNGOS span the world DB (templates for ranks) and the characters dat
 
 | Table ([characters DB](Characters-Database.md)) | Purpose |
 | :--- | :--- |
-| [`guild`](characters/guild.md) | Guild header: name, leader, creation date, bank money. |
-| [`guild_rank`](characters/guild_rank.md) | Rank names/rights per guild; rank count on the header row. |
+| [`guild`](characters/guild.md) | Guild header: name, leader, creation date, info/MOTD and tabard design. |
+| [`guild_rank`](characters/guild_rank.md) | Rank names/rights per guild, one row per rank. |
 | [`guild_member`](characters/guild_member.md) | Roster: member guid, rank, public/officer notes. |
 | [`guild_eventlog`](characters/guild_eventlog.md) | Recent join/leave/leadership events (capped). |
 
-Guild tabards are client-side customisation only in vanilla (no separate table).
+Tabard designs have no separate table: they are the `emblem_*`, `border_*` and `background_color` columns
+of [`guild`](characters/guild.md).
 
 ---
 

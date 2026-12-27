@@ -17,7 +17,8 @@ The mmap generator is configured with `contrib/mmap/config.json`: per-map overri
 voxelisation metrics (`walkableSlopeAngle`, `walkableRadius`, `walkableClimb`,
 `maxSimplificationError`, …) and tile-level overrides keyed like `"0307"` for tile (3,7).
 `offmesh.txt` adds hand-made jump/shortcut connections; the generator supports
-`--silent`, `--bigBaseUnit`, `--maxAngle`, `--skipLiquid`.
+`--silent`, `--threads`, `--tile`, `--quick`, `--skipLiquid`, `--skipContinents`, `--skipJunkMaps`,
+`--skipBattlegrounds`, `--offMeshInput` and `--configInputPath`. The slope angle is set in `config.json`.
 
 ---
 

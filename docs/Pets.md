@@ -13,7 +13,7 @@ How hunter/warlock pets and guardians are stored and powered. Sources:
 | [`pet_levelstats`](world/pet_levelstats.md) | Base HP/mana/armor/damage per creature entry and level. |
 | [`pet_spell_data`](world/pet_spell_data.md) | Autocast spell pool per pet (referenced by `pet_spell_list_id`). |
 | [`petcreateinfo_spell`](world/petcreateinfo_spell.md) | Spells a pet of a given entry knows from birth (patch-filtered). |
-| [`pet_name_generation`](world/pet_name_generation.md) | Random name pools for wild/tameable pets. |
+| [`pet_name_generation`](world/pet_name_generation.md) | Random name pools for summoned pets (e.g. warlock demons). |
 
 ---
 

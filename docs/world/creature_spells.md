@@ -103,7 +103,7 @@ Defines spell lists for creatures - up to 8 spells with probabilities, targets, 
 
 ## Field Breakdown
 
-- <a id="f-entry"></a>**`entry`** - Primary Key. Creature template ID. (see [`creature_template`](creature_template.md).entry)
+- <a id="f-entry"></a>**`entry`** - Primary Key. Spell list ID, referenced by [`creature_template`](creature_template.md).spell_list_id (not a creature ID).
 - <a id="f-name"></a>**`name`** - Descriptive name for the spell list.
 - For each spell slot (1-8):
   - **`spellId_N`** - Spell ID to cast ([`spell_template`](spell_template.md).entry).

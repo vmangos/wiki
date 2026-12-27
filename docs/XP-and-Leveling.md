@@ -43,6 +43,7 @@ Used for green-mob scaling:
 | <50 | 14 |
 | <55 | 15 |
 | <60 | 16 |
+| 60 | 17 |
 
 ---
 
@@ -65,7 +66,7 @@ Multipliers applied afterwards (`XP::Gain`):
 | Victim is a pet | × 0.75 |
 | Creature `xp_multiplier` | per-template |
 | Damage-origin modifier | partial credit when pet/totem did damage |
-| Config | `Rate.XP.Kill` or `Rate.XP.Kill.Elite` |
+| Config | `Rate.XP.Kill` for all kills; elites are **also** multiplied by `Rate.XP.Kill.Elite` |
 
 Zero-XP cases: summoned critters/totems and `CREATURE_STATIC_FLAG_NO_XP`. Pre-1.7 pets use their
 owner's level for scaling ([progression](Progression-System.md)).

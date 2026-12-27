@@ -428,7 +428,7 @@ Bitmask columns; every bit is defined as `SPELL_ATTR_*` in
 ### Procs
 
 - <a id="f-procFlags"></a>**`procFlags`** - Event mask that can trigger the proc (melee hit, spell cast, ...).
-- <a id="f-procChance"></a>**`procChance`** - Proc frequency (PPM handling and flat % values).
+- <a id="f-procChance"></a>**`procChance`** - Flat proc chance in percent. Procs per minute are set in [`spell_proc_event`](spell_proc_event.md).ppmRate.
 - <a id="f-procCharges"></a>**`procCharges`** - Charges consumed when the proc fires.
 
 ### Levels & Scaling
@@ -442,7 +442,7 @@ Bitmask columns; every bit is defined as `SPELL_ATTR_*` in
 - <a id="f-durationIndex"></a>**`durationIndex`** - Row in `SpellDuration.dbc`.
 - <a id="f-powerType"></a>**`powerType`** - Power consumed (`enum Powers`, `SharedDefines.h`): `0` Mana,
   `1` Rage, `2` Focus, `3` Energy, `4` Happiness (`0xFFFFFFFE` Health).
-- <a id="f-manaCost"></a>**`manaCost`** - Flat cost percentage/value depending on power type.
+- <a id="f-manaCost"></a>**`manaCost`** - Flat power cost; percentage costs are in `manaCostPercentage`.
 - <a id="f-manCostPerLevel"></a>**`manCostPerLevel`** - Additional cost per caster level.
 - <a id="f-manaPerSecond"></a><a id="f-manaPerSecondPerLevel"></a>**`manaPerSecond`** / **`manaPerSecondPerLevel`** - Upkeep costs while active/channeling.
 - <a id="f-manaCostPercentage"></a>**`manaCostPercentage`** - Cost as % of total mana.
@@ -478,7 +478,7 @@ Each effect slot has the same set of columns:
 - <a id="f-effectRadiusIndex1"></a><a id="f-effectRadiusIndex2"></a><a id="f-effectRadiusIndex3"></a>**`effectRadiusIndex1` / `effectRadiusIndex2` / `effectRadiusIndex3`** - Row in `SpellRadius.dbc`.
 - <a id="f-effectApplyAuraName1"></a><a id="f-effectApplyAuraName2"></a><a id="f-effectApplyAuraName3"></a>**`effectApplyAuraName1` / `effectApplyAuraName2` / `effectApplyAuraName3`** - Aura applied by the effect (`SPELL_AURA_*`).
 - <a id="f-effectAmplitude1"></a><a id="f-effectAmplitude2"></a><a id="f-effectAmplitude3"></a>**`effectAmplitude1` / `effectAmplitude2` / `effectAmplitude3`** - Tick interval for periodic auras (ms).
-- <a id="f-effectMultipleValue1"></a><a id="f-effectMultipleValue2"></a><a id="f-effectMultipleValue3"></a>**`effectMultipleValue1` / `effectMultipleValue2` / `effectMultipleValue3`** - Multiplier for combo-point/hot scaling values.
+- <a id="f-effectMultipleValue1"></a><a id="f-effectMultipleValue2"></a><a id="f-effectMultipleValue3"></a>**`effectMultipleValue1` / `effectMultipleValue2` / `effectMultipleValue3`** - Multiplier used by some effects, e.g. health/mana gained from drains and leeches, or damage per point of mana burned.
 - <a id="f-effectChainTarget1"></a><a id="f-effectChainTarget2"></a><a id="f-effectChainTarget3"></a>**`effectChainTarget1` / `effectChainTarget2` / `effectChainTarget3`** - Additional targets hit by chaining.
 - <a id="f-effectItemType1"></a><a id="f-effectItemType2"></a><a id="f-effectItemType3"></a>**`effectItemType1` / `effectItemType2` / `effectItemType3`** - Item created (CREATE_ITEM) or loot item (for some effects).
 - <a id="f-effectMiscValue1"></a><a id="f-effectMiscValue2"></a><a id="f-effectMiscValue3"></a>**`effectMiscValue1` / `effectMiscValue2` / `effectMiscValue3`** - Generic per-effect payload (faction id, aura slot, school...).

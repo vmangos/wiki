@@ -57,7 +57,8 @@ Failure reasons use `MeetingstoneFailedStatus`; group dissolution distinguishes
 
 ## How Matching Works (simplified)
 
-1. A full group standing at a meeting stone queues the stone's dungeon.
+1. A group that still has room uses a meeting stone to queue for the stone's dungeon; full groups are
+   refused.
 2. Solo players near the stone (or queued via UI) enter the pool with their role mask.
 3. The matcher periodically proposes groups balancing roles (tank/healer/dps) and level
    bracket; proposals appear as invites rather than teleports.

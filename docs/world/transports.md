@@ -21,5 +21,5 @@ Defines transport vehicles (e.g., ships, zeppelins) with their path period and n
   of type `MO_TRANSPORT`; other entries are rejected at load.
 - <a id="f-build"></a>**`build`** - Primary Key. Client build.
 - <a id="f-name"></a>**`name`** - Transport name.
-- <a id="f-period"></a>**`period`** - Round-trip duration override (milliseconds). The core computes a period from the
-  client taxi path; a non-zero value here replaces it. `0` keeps the computed value.
+- <a id="f-period"></a>**`period`** - Expected round-trip duration (milliseconds). The core always uses the period it computes from
+  the client taxi path; this value is only compared with it, and a difference is logged.

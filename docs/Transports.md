@@ -15,8 +15,8 @@ timing.
    teleport points between continents.
 3. **Timing** - stop frames, acceleration and cruise segments are computed automatically from
    path geometry.
-4. **Override** - [`transports`](world/transports.md) may correct the result: a non-zero
-   `period` replaces the computed round-trip duration. Rows are selected per
+4. **Check** - the `period` in [`transports`](world/transports.md) is compared with the computed
+   round-trip duration and a mismatch is logged; it never changes the timing. Rows are selected per
    client build.
 
 ---
@@ -25,7 +25,7 @@ timing.
 
 - Players and NPCs board by walking onto the object; their movement updates stream relative to
   the transport while attached (`GenericTransport::AddFollower`…).
-- Disembarking happens automatically at stop frames or on logout.
+- Passengers leave by walking off, teleporting or logging out; stops do not remove them.
 - Being on a transport affects spell/LOs handling - transports count as the passenger's map
   position anchor.
 
@@ -36,7 +36,6 @@ timing.
 You cannot draw new routes in SQL: they require a taxi path in the client data. In SQL you can:
 
 - point a custom GO template of type 15 (MO_TRANSPORT) at an existing taxi path id,
-- adjust the cycle time via [`transports`](world/transports.md).period,
 - gate variants per client build (`build` column).
 
 ---

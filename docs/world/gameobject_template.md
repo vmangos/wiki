@@ -73,6 +73,7 @@ Defines base properties for game object types - type, display, data fields, and 
 | 0x10 | NO_INTERACT | players cannot use it |
 | 0x20 | NODESPAWN | never despawns (doors toggle state) |
 | 0x40 | TRIGGERED | summoned/temporary object |
+| 0x80 | FREEZE_ANIMATION | pauses open/close animations while set |
 
 Source: `src/game/Objects/GameObjectDefines.h`.
 

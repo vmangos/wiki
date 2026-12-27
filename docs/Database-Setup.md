@@ -103,5 +103,5 @@ migrations that have not been applied yet.
 - Table counts per schema should match the documentation indexes:
   [world](World-Database.md), [characters](Characters-Database.md),
   [realmd](Realmd-Database.md), [logs](Logs-Database.md).
-- Watch the server log at startup for `LOG_DBERROR` messages - they call out missing loot ids,
+- Check `DBErrors.log` after startup - it calls out missing loot ids,
   invalid conditions and other data problems (see the individual table pages).

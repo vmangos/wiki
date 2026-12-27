@@ -1,6 +1,6 @@
 # character_battleground_data Table
 
-Per-character battleground state that must survive a restart (marked for BG, random BG info).
+Per-character battleground state that must survive a restart (battleground instance, team and the position to return to).
 
 ---
 

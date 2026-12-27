@@ -37,9 +37,10 @@ conditions can test this with `CONDITION_ACTIVE_GAME_EVENT`.
 | [`game_event_quest`](world/game_event_quest.md) | Make quests available only during the event. |
 | [`game_event_mail`](world/game_event_mail.md) | Send reward mails on event conditions. |
 
-Events can also be toggled manually by admins via the `event` commands (`event list`, `event enable`, `event disable`;
-see [GM Commands](GM-Commands.md)); manual state is persisted in
-[`game_event_status`](characters/game_event_status.md).
+Events can also be toggled manually by admins via the `event` commands (`event list`, `event start`, `event stop`,
+`event enable`, `event disable`; see [GM Commands](GM-Commands.md)). `enable`/`disable` are saved in
+[`game_event`](world/game_event.md).disabled. Every event that is currently active, scheduled or started by
+hand, is recorded in [`game_event_status`](characters/game_event_status.md) so it can resume after a restart.
 
 ---
 

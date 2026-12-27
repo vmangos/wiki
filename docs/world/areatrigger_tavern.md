@@ -16,6 +16,6 @@ Defines area triggers that act as inns/taverns. Players gain rested XP and can l
 
 ## Field Breakdown
 
-- <a id="f-id"></a>**`id`** - Primary Key. Areatrigger ID from [`areatrigger_template`](areatrigger_template.md).entry.
+- <a id="f-id"></a>**`id`** - Primary Key. Areatrigger ID from [`areatrigger_template`](areatrigger_template.md).id.
 - <a id="f-name"></a>**`name`** - Name of the inn. Not used by the core - purely descriptive.
 - <a id="f-patch_min"></a>**`patch_min`** - Minimum content patch in which this inn is active. Patch values start from 0 (1.2.4) up to 10 (1.12.1).

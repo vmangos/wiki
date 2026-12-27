@@ -26,7 +26,7 @@ Open the "mangosd.conf" file with Notepad and change the _WowPatch_ setting.
 
 ### How do I play with a different client build like 1.10?
 
-In order to change the targeted client build, you must edit the value of the _SUPPORTED_CLIENT_BUILD_ define in _Progression.h_ before compiling the core.
+In order to change the targeted client build, set the _SUPPORTED_CLIENT_BUILD_ option when configuring with CMake (for example `-DSUPPORTED_CLIENT_BUILD=5302` for 1.10) and compile the core again. Do not edit _Progression.h_: CMake regenerates it.
 
 ### I get stuck when trying to connect to my server.
 
